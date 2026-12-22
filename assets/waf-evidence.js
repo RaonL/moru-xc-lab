@@ -10,7 +10,13 @@ const WafEvidence=(()=>{
   const list=v=>Array.isArray(v)?v:[];
   const policyName=v=>enumValue(v,/^[a-z0-9][a-z0-9._/-]{0,127}$/i);
   function records(input) {
-    const value=JSON.parse(input);
+    let value;
+    try{value=JSON.parse(input.trim());}
+    catch(error){
+      const lines=input.trim().split(/\r?\n/).filter(s=>s.trim());
+      if(lines.length<2||lines.length>1000)throw error;
+      value=lines.map(line=>JSON.parse(line));
+    }
     if(Array.isArray(value))return value;
     if(value && typeof value==='object'){
       if(value.req_id)return [value];
@@ -26,8 +32,14 @@ const WafEvidence=(()=>{
     const type=event.sec_event_type||event.security_event_type;
     if(type&&normalize(type)!=='waf_sec_event')return '';
     if(!type&&!event.app_firewall_name&&!Array.isArray(event.signatures)&&!Array.isArray(event.violations))return '';
-    if(event.authority && normalize(event.authority).replace(/:443$/,'')!==normalize(row.host))return '';
+    const authority=event.original_authority || event.authority;
+    if(authority && normalize(authority).replace(/:443$/,'')!==normalize(row.host))return '';
     if(event.method && normalize(event.method)!=='get')return '';
+    if(row.suite==='risk-v1'){
+      const path=event.original_path||event.req_path;
+      if(path && (typeof path!=='string'||![row.path,'/moru-xc-lab'+row.path].includes(path.split('?')[0])))return '';
+      if(!Array.isArray(event.signatures)&&!event.app_firewall_name&&normalize(type)!=='waf_sec_event')return '';
+    }
     const bySupport=row.support && normalize(row.support)===normalize(event.req_id);
     if(row.support && !bySupport)return '';
     let matched=false;
@@ -48,6 +60,7 @@ const WafEvidence=(()=>{
     const sigs=list(event.signatures).filter(s=>s&&idPattern.test(String(s.id))).slice(0,30).map(s=>({
       id:String(s.id),
       state:enumValue(s.state,/^[A-Za-z_\- ]{1,36}$/),
+      severity:normalize(enumValue(s.risk,/^(?:low|medium|high|critical)$/i)),
       accuracy:enumValue(s.accuracy,/^(?:low|medium|high)(?:_accuracy)?$/i),
       type:enumValue(s.attack_type,/^[A-Za-z_\- ()]{1,80}$/)
     }));
@@ -58,6 +71,8 @@ const WafEvidence=(()=>{
       /^Bot signature/i.test(source)?'Bot Signature':/^(?:Attack )?Signature/i.test(source)?'Signature':'';
     return {source:'xc-event',link,reqId:event.req_id,policy:policyName(event.app_firewall_name),
       action:enumValue(normalize(event.action),/^(block|report|allow)$/),
+      mode:enumValue(normalize(event.enforcement_mode),/^(blocking|monitoring|monitor|transparent)$/),
+      recommended:enumValue(normalize(event.calculated_action),/^(block|report|allow)$/),
       risk:/^\d{1,3}$/.test(String(score))&&Number(score)<=100?Number(score):null,
       level:normalize(level),riskBasis,signatureIds,signatures:sigs,violationCodes,ml:''};
   }
@@ -77,8 +92,8 @@ const WafEvidence=(()=>{
   function observedText(row){
     const e=row.observed;
     if(!e)return 'XC 이벤트 미대조';
-    const fields=[e.source==='xc-event'?'XC 로그 대조 · '+e.link:'수동 기록',e.action,
-      e.level,e.risk!=null?'점수 '+e.risk:''];
+    const fields=[e.source==='xc-event'?'XC 로그 대조 · '+e.link:'수동 기록',e.action?'action '+e.action:'',
+      e.level?'req_risk '+e.level:'',e.risk!=null?'점수 '+e.risk:'',e.mode,e.recommended?'권고 '+e.recommended:''];
     if(e.policy)fields.push(e.policy);
     if(e.riskBasis)fields.push(e.riskBasis);
     if(e.violationCodes?.length)fields.push(e.violationCodes.join(', '));

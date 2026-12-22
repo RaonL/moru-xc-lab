@@ -4,6 +4,9 @@
 const MoruWaf = (() => {
   const stages = Object.freeze({A:'일반 WAF', B:'AI · High', C:'AI · High + Medium', R:'원복 확인'});
   const signatureMode=document.body.dataset.entry==='signature';
+  const riskMode=document.body.dataset.entry==='risk';
+  const guarded=signatureMode||riskMode;
+  const controlCode=riskMode?'M0':'S0';
   const catalog = 'api/catalog.json';
   const basicCases = [
     {code:'SHOP', name:'상품 검색', path:catalog, key:'q', value:'숨 01'},
@@ -23,7 +26,13 @@ const MoruWaf = (() => {
     {code:'S3',name:'SQL · 상품 조회 예문',value:'SELECT name FROM demo_catalog WHERE item_id = 105',hint:'가상 상품을 찾는 교재 문장',ids:['200002997']},
     {code:'S4',name:'SQL · 상수 조회 예문',value:'SELECT 1 FROM DUAL',hint:'숫자 1을 조회하는 교재 문장',ids:['200002620']}
   ].map(c=>({...c,ids:Object.freeze(c.ids),path:'api/waf-check.json',key:'sample'}));
-  const cases=(signatureMode?samples:basicCases).map((c,i)=>Object.freeze({...c,step:i+1}));
+  // Both files are inert JSON fixtures shipped in this repository. No server
+  // diagnostics, URL input, imported request body or external destination.
+  const pair=[
+    {code:'M0',name:'정상 대조',path:'moru-control.php',hint:'같은 확장자 · 기준 응답',ids:Object.freeze([])},
+    {code:'M1',name:'Medium 후보',path:'server-info.php',hint:'참조 200100019',ids:Object.freeze(['200100019'])}
+  ];
+  const cases=(riskMode?pair:signatureMode?samples:basicCases).map((c,i)=>Object.freeze({...c,step:i+1}));
   Object.freeze(cases);
 
   // Keep the private lab name out of the public demo. A client-side origin
@@ -31,7 +40,7 @@ const MoruWaf = (() => {
   let verifiedOrigin='';
   async function checkOrigin() {
     if(location.protocol!=='https:'||direct(location.hostname))return false;
-    if(!signatureMode)return true;
+    if(!guarded)return true;
     if(!crypto.subtle||window.top!==window.self)return false;
     const bytes=new TextEncoder().encode(location.origin);
     const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -56,7 +65,7 @@ const MoruWaf = (() => {
     if(siteRoot.origin!==location.origin || siteRoot.protocol!=='https:' || direct(siteRoot.hostname)) {
       throw Error('Open the lab on your HTTPS load balancer');
     }
-    if(signatureMode && (siteRoot.origin!==verifiedOrigin || siteRoot.pathname!=='/' || (stage==='R'&&code!=='S0'))){
+    if(guarded && (siteRoot.origin!==verifiedOrigin || siteRoot.pathname!=='/' || (stage==='R'&&code!==controlCode))){
       throw Error('This control belongs to the lab origin');
     }
     const url=new URL(c.path,siteRoot);
@@ -82,7 +91,8 @@ const MoruWaf = (() => {
       action:code, name:c.name, step:c.step, method:'GET', path:url.pathname,
       xc_id:trace, xc_run:run, xc_case:code, xc_stage:stage,
       input:code==='SHOP'?(params.get('q')===c.value?'default':'custom'):code,
-      ...(signatureMode?{suite:'signature-v1',referenceIds:c.ids,originalQuery:c.value}:{})
+      ...(signatureMode?{suite:'signature-v1',referenceIds:c.ids,originalQuery:c.value}:{}),
+      ...(riskMode?{suite:'risk-v1',referenceIds:c.ids,policySelection:'operator'}:{})
     };
     return {url,request,meta};
   }
@@ -100,6 +110,11 @@ const MoruWaf = (() => {
     if(info.action==='XC05B') return '응답 수신 · XC 로그 확인';
     let data;
     try { data=JSON.parse(raw); } catch { return 'JSON 이외의 응답 · 로그 확인'; }
+    if(info.suite==='risk-v1'){
+      info.control=info.status===200 && data?.service==='MORU' && data.ok===true &&
+        data.check==='risk-v1' && data.case===info.action;
+      return info.control?'검증 파일 수신 · XC의 action과 req_risk를 대조하세요.':'검증 파일이 다릅니다. 원본 경로와 배포 상태를 확인하세요.';
+    }
     if(info.suite==='signature-v1'){
       info.control=info.status===200 && data?.check==='signature-control-v1' && data.service==='MORU' && data.ok===true;
       return info.control?'전용 JSON 수신 · 탐지 및 허용 여부는 XC에서 확인':'예상한 검증용 JSON과 다름';
@@ -144,5 +159,5 @@ const MoruWaf = (() => {
     }
     return info;
   }
-  return Object.freeze({stages,cases,shortId,direct,makeRequest,send,checkOrigin,signatureMode});
+  return Object.freeze({stages,cases,shortId,direct,makeRequest,send,checkOrigin,signatureMode,riskMode,guarded,controlCode});
 })();

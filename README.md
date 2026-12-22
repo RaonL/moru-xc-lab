@@ -18,6 +18,18 @@
 | Schema Validation의 JSON 형식 비교 | 브라우저에서만 구문과 타입을 확인합니다. 서버에 POST를 전송하지 않습니다. |
 | 요청 기록 | 현재 탭의 화면 이동과 파일 요청을 최대 100건 보관합니다. 응답 본문과 검색어는 저장하지 않습니다. |
 
+## Medium 요청 비교
+
+XC 실습 도메인에서 `/lab/waf/risk/`를 엽니다. GitHub Pages 직접 주소에서는 전송이 잠깁니다. 검증실은 XC 설정을 조회하거나 바꾸지 않습니다. A·B·C·R은 사용자가 확인한 정책을 기록하는 표시입니다.
+
+1. 실습 LB와 WAF 연결, 변경 전 정책 JSON을 보관합니다. 같은 실습 정책에서 Blocking, Custom, 시그니처 정확도, 예외와 튜닝을 일정하게 유지합니다. 각 단계의 저장과 적용을 확인한 뒤 진행합니다.
+2. A는 Enhance with AI 해제, B는 High, C는 High + Medium을 사용합니다. 각각 먼저 M0, 이어서 M1을 한 번씩 보냅니다. M0은 `moru-control.php`, M1은 `server-info.php`입니다. 두 파일에는 고정 JSON만 있습니다. PHP 실행, 서버 정보 출력과 원본 요청 재생 기능은 없습니다. 같은 확장자의 M0이 예상대로 응답해야 M1이 열립니다.
+3. XC Security Analytics → Events에서 시간, 경로, WAF 유형으로 M1을 찾습니다. JSON 파일을 선택하거나 원문을 붙여 넣습니다. Support ID가 있으면 `req_id`, 없으면 요청 쿼리의 `xc_id`를 대조합니다. 원문은 서버에 업로드하지 않습니다. 실제 조치는 `action`으로 구분하며 `calculated_action`은 권고로만 표시합니다.
+4. B와 C에 동일한 활성 시그니처 200100019와 `req_risk=medium`이 관측되는지 확인합니다. 같은 Blocking 정책에서 B는 보고 또는 허용과 정상 파일, C는 차단이 확인될 때만 차등 조치로 표시합니다. A는 관측한 실제 조치를 대조합니다. `req_risk`가 없거나 달라지면 점수나 시그니처 정확도로 추정하지 않습니다. 로그가 없으면 Requests의 경로와 원본 응답을 확인하고 정책 효과는 미확인으로 둡니다.
+5. 결과 칸은 최근 시도입니다. 이 탭에서 JSON 저장으로 이번 비교의 요청과 대조 필드를 보관합니다. 수동 기록은 자동 판정에 사용하지 않습니다. 변경 전 설정과 연결을 복구하고 R에서 M0을 한 번 보낸 뒤, 원래 설정 및 정상 응답을 따로 확인합니다.
+
+[F5 WAF 설정](https://docs.f5.com/distributed-cloud/how-to/app-security/web-app-firewall/)과 [이벤트 필드](https://docs.f5.com/distributed-cloud/reference/security-events-reference/)를 참조하세요. 이 검증으로 ML 모델의 호출이나 성능을 판정할 수 없습니다.
+
 ## 시그니처 탐지
 
 XC에 연결한 실습 도메인의 `/lab/waf/signatures/`에서 실행합니다. Pages 직접 주소와 다른 호스트는 미리 보기만 제공합니다. 도메인 확인은 잘못된 전송을 줄이는 브라우저 기능입니다. 원본 사이트의 접근 제어를 대신하지 않습니다.

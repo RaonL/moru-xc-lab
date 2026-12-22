@@ -125,3 +125,34 @@
   #waf .phases label small{font-size:11px;white-space:normal}
   #waf .step-title{display:flex}
 }
+
+/* Medium control and evidence */
+#waf .test-modes{flex-wrap:wrap;gap:2px 21px}
+#policy-guide{font-size:14px;margin-top:9px;color:var(--blue)}
+#policy-guide ol{border-left:3px solid #b9cff3;margin:10px 0;padding:6px 8px 6px 30px;color:#425675;line-height:1.6}
+#policy-guide li+li{margin-top:6px}
+#policy-guide b{color:var(--ink)}
+#waf .trial small{color:var(--muted);font-size:12px}
+#risk-decision{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;padding:14px 17px;margin-top:14px;background:white;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px}
+#risk-decision[data-state="confirmed"]{border-left-color:#08734e;background:#f1fbf7}
+#risk-decision[data-state="confirmed"] strong{color:#046040}
+#risk-decision[data-state="review"]{border-left-color:#ae5308;background:#fff8ed}
+#risk-headline{font-size:16px;line-height:1.45}
+#risk-extra,.decision-meta,#waf .criteria-note{font-size:13px;color:#465a76;line-height:1.65;margin-top:3px}
+.decision-meta{display:grid;gap:1px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+.decision-meta b{color:#204f94}
+#waf .evidence-title{margin-top:19px}
+#waf .evidence-title+.import-box{margin-top:7px}
+#waf .criteria-note{margin:8px 2px}
+#waf #paste-block{flex-basis:100%;color:#1c4c97;font-size:14px}
+#waf #paste-block summary,#policy-guide summary{font-weight:600}
+#event-paste{font:13px/1.5 ui-monospace,Consolas,monospace;display:block;width:100%;resize:vertical;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #c2cfe2;color:#223d63}
+#event-paste:focus-visible{outline:2px solid var(--blue)}
+body[data-entry="risk"] #receipt .event-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:650px){
+ #risk-decision{align-items:flex-start;flex-direction:column;gap:5px;padding:13px}
+ .decision-meta{text-align:left;display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px}
+ body[data-entry="risk"] #receipt .event-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #waf .test-modes{gap:2px 12px}
+ #waf .test-modes a{font-size:clamp(12px,3.6vw,14px);padding-inline:0}
+}

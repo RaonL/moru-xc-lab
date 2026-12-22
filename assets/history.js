@@ -11,7 +11,7 @@ function render(){
     const row=document.createElement('div');row.className='entry';
     const waf=l.kind==='waf-comparison';
     const id=[l.support?'Support '+l.support:'', l.xc_id, l.rid, l.githubId?'GitHub '+l.githubId:'', l.edge].filter(Boolean).join(' / ')||'—';
-    const what=waf?[l.suite==='signature-v1'?'시그니처':'WAF',l.stage,l.action].join(' · '):l.scene+(l.step?' · '+l.step:'');
+    const what=waf?[l.suite==='risk-v1'?'Medium':l.suite==='signature-v1'?'시그니처':'WAF',l.stage,l.action].join(' · '):l.scene+(l.step?' · '+l.step:'');
     const status=l.status??(l.scene==='PAGE'?'—':'오류');
     const detail=waf?(l.observed?.action||(l.support?'ID 수신':l.control?'원본 JSON':'')):'';
     const vals=[kst(l.at),what,l.method+' '+l.path,detail?status+' · '+detail:status,l.ms==null?'—':l.ms+' ms',id];
