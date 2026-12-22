@@ -9,8 +9,10 @@ function render(){
   const rows=$('rows'); rows.replaceChildren();
   for(const l of entries){
     const row=document.createElement('div');row.className='entry';
-    const id=[l.rid,l.support?'Support '+l.support:'',l.edge].filter(Boolean).join(' / ')||'—';
-    const vals=[kst(l.at),l.scene+(l.step?' · '+l.step:''),l.method+' '+l.path,l.status??(l.scene==='PAGE'?'—':'오류'),l.ms==null?'—':l.ms+' ms',id];
+    const waf=l.kind==='waf-comparison';
+    const id=[l.support?'Support '+l.support:'', l.xc_id, l.rid, l.githubId?'GitHub '+l.githubId:'', l.edge].filter(Boolean).join(' / ')||'—';
+    const what=waf?['WAF',l.stage,l.action].join(' · '):l.scene+(l.step?' · '+l.step:'');
+    const vals=[kst(l.at),what,l.method+' '+l.path,l.status??(l.scene==='PAGE'?'—':'오류'),l.ms==null?'—':l.ms+' ms',id];
     for(const v of vals){const el=document.createElement('span');el.textContent=v;row.append(el)}
     if(l.status>=400||l.support)row.children[3].className='issue';
     rows.append(row);

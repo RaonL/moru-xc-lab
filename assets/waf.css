@@ -1,0 +1,95 @@
+/* Align stages with the measurement columns, keeping the same reading order on small screens. */
+.waf-page .work{padding-top:23px}
+.waf-page .crumb{margin-bottom:17px}
+.waf-page .bench{gap:26px;grid-template-columns:200px minmax(0,1fr)}
+.waf-page .panel{min-width:0}
+#waf .title-line{margin:0;gap:12px}
+#waf .title-line h1{font-size:clamp(24px,2.4vw,31px)}
+#waf .setup{font-size:15px;margin-top:7px}
+.series-tools{display:flex;align-items:center;gap:8px}
+#waf .series-tools button{padding:7px 13px;min-height:37px}
+#waf .quiet{background:white;border-color:#c9d5e5;color:var(--ink)}
+#waf .quiet:hover:not(:disabled){background:var(--faint)}
+#connection-note{border-radius:9px;padding:10px 14px;color:#774614;background:#fff3dc;margin-top:13px;font-size:14px}
+#phase-list{border:0;padding:0;min-width:0;margin:19px 0 18px}
+#phase-list legend,#waf h2{font-weight:700;font-size:17px;padding:0}
+#phase-list legend>b,#waf h2>b{display:inline-grid;place-items:center;color:var(--blue);background:#e3ecff;border-radius:50%;width:23px;height:23px;font-size:14px;vertical-align:2px;margin-right:5px}
+.phases{display:grid;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+.phases label{display:flex;align-items:center;gap:10px;border:1px solid #ced9e7;border-radius:10px;background:#fff;color:var(--ink);padding:11px 13px;cursor:pointer;font-size:15px;font-weight:650;line-height:1.35}
+.phases label:has(input:checked){box-shadow:inset 0 0 0 1px var(--blue);border-color:var(--blue);background:#ebf2ff}
+.phases label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.phases label:hover{border-color:#688eca}
+#phase-list:disabled label{cursor:default}
+.phases small{display:block;color:var(--muted);font-size:12px;line-height:1.4;font-weight:500;margin-top:3px}
+.phases b{color:var(--blue);margin-right:5px}
+#waf .phases input{min-height:0;height:17px;width:17px;flex:none;accent-color:var(--blue);padding:0;margin:0}
+#waf .step-title{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+#waf .step-title span{color:var(--blue);font-size:13px;font-weight:600}
+.safe-note{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.55}
+.compare{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}
+.line{display:grid;grid-template-columns:minmax(205px,2.75fr) repeat(4,minmax(79px,1fr)) minmax(98px,1.24fr);align-items:stretch}
+.line.cols{font-size:13px;color:#445876;font-weight:600;background:#eff3f9}
+.cols span{padding:10px 2px;text-align:center}
+.cols span:first-child{text-align:left;padding-left:17px}
+#waf-rows .line{border-top:1px solid #e4eaf1}
+.trial{min-width:0;display:flex;gap:3px;flex-direction:column;justify-content:center;padding:10px 12px 10px 17px}
+.trial strong{font-size:14px}
+.trial code{font-size:12px;font-family:ui-monospace,Consolas,monospace;color:#475e7c;line-height:1.45;word-break:break-word}
+#waf #query{min-height:32px;padding:4px 8px;width:min(200px,100%);border-color:#bfd0e5;font-size:14px}
+#waf #query:disabled{color:#43536c;background:#f6f8fb}
+.line .chosen{background:#f1f6ff}
+.cols .chosen{background:#e0ebff;color:#0c49b7}
+.slot{display:grid;align-items:stretch}
+#waf .cell{width:100%;background:transparent;border:none;font-size:14px;font-weight:650;color:#8292ac;padding:6px 2px;min-height:50px;font-variant-numeric:tabular-nums;flex-direction:column;gap:1px}
+#waf .cell:disabled{opacity:1}
+#waf .cell:focus-visible{outline-offset:-3px}
+#waf .cell:hover:enabled{background:#dfebfc}
+#waf .cell.normal{color:#08734e}
+#waf .cell.review{color:#a13b1a}
+#waf .cell.missing{color:#68529d}
+.cell small{font-weight:500;font-size:12px;color:#54647c}
+.cell .mini-label{display:none}
+#waf .send{align-self:center;justify-self:center;width:calc(100% - 18px);min-height:36px;border-radius:7px;font-size:13px;padding:6px 4px}
+#waf .send:disabled{opacity:1;color:#71839e;border-color:#e2e8f3;background:#f2f5fa}
+#live{background:#eaf1ff;color:#184988;border-radius:8px;margin-top:10px;padding:10px 14px;font-size:14px;font-weight:550;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#waf #result{margin-top:14px}
+#waf #series-summary{margin-top:5px;color:var(--muted);font-size:13px}
+#receipt-top{margin:12px 0 10px;font-size:15px;font-weight:600}
+#receipt-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line);column-gap:18px;padding-block:8px}
+#receipt-values>div{display:grid;grid-template-columns:95px 1fr;align-items:baseline;gap:6px;font-size:13px;color:var(--muted);padding:4px 0}
+#receipt-values code{font-size:13px;color:var(--ink);word-break:break-all}
+#how-to ol{padding-left:19px;margin:12px 0 8px}
+#how-to li,#how-to p{font-size:14px;color:var(--muted);line-height:1.65;margin-top:6px}
+@media(max-width:1060px){
+  .waf-page .bench{grid-template-columns:1fr;gap:16px}
+  .waf-page .bench aside{min-width:0}
+}
+@media(max-width:775px){
+  .phases{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .phases label{padding:10px;gap:8px;font-size:14px}
+  #phase-list{margin-block:15px}
+  .line.cols{display:none}
+  #waf-rows .line{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 12px 7px;gap:4px}
+  #waf-rows .line:first-child{border-top:none}
+  .trial{grid-column:1/4;grid-row:1;padding:0 4px 3px 0}
+  .slot{grid-row:2;border-radius:7px}
+  .cell .mini-label{display:block;font-size:12px;font-weight:600}
+  #waf .send{grid-row:1;grid-column:4;width:100%;padding-inline:1px;min-height:42px}
+  #waf #query{font-size:16px}
+  #receipt-values{grid-template-columns:1fr}
+  .waf-page .title-line{align-items:flex-start}
+}
+@media(max-width:410px){
+  .phases label{padding:9px 7px}
+  #waf .send{font-size:12px}
+  #receipt-values>div{grid-template-columns:82px 1fr}
+  #waf .cell{font-size:13px}
+  #waf .series-tools{width:100%}
+  #waf .series-tools button{flex:1}
+}
+#receipt .event-fields{display:grid;grid-template-columns:1fr .85fr 1fr auto;gap:12px;align-items:end;margin-block:12px 6px}
+.event-fields label{font-weight:600;font-size:13px;color:var(--muted);min-width:0}
+.event-fields input,.event-fields select{display:block;width:100%;margin-top:5px}
+#annotation-state{font-size:13px;color:var(--blue)}
+.cell .observed{font-size:11px;overflow-wrap:anywhere;color:#184989}
+@media(max-width:775px){#receipt .event-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
