@@ -1,36 +1,88 @@
 <!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
-<meta name="description" content="모루 숨 01 정적 데모 상점과 XC 검증실. 제품 화면과 정적 JSON 조회를 체험합니다.">
-<title>XC 검증실 | 모루 데모</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f6f9">
+<meta name="moru-xc-version" content="field-1">
+<title>XC 검증실 · 모루</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/base.css">
-<link rel="stylesheet" href="../assets/lab.css">
+<link rel="stylesheet" href="../assets/xc-field.css">
 </head>
-<body data-root="../" data-entry="index" class="lab">
-<a class="skip" href="#test">본문으로 건너뛰기</a>
- <header class="lab-head"><div class="frame">
- <a href="../lab/" class="lab-logo"><span class="brand">모루</span><strong>XC 검증실</strong></a>
- <nav aria-label="검증실 메뉴"><a href="../lab/" aria-current="page"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zm11 0h7v7h-7zm0 11h7v7h-7zM3 14h7v7H3z"/></svg>검증 목록</a><a href="../requests/" ><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7m-2-7 4-.5m-4 .5L2 7m10 0v5l3 2"/></svg>요청 기록 <span id="total">0</span></a></nav>
- <a class="go-shop" href="../"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg>쇼핑몰</a></div></header><main id="test" class="frame work"><div class="lead"><div><h1>검증 항목 <span>7개</span></h1><p>WAF 비교는 입력값을 실제 GET 요청으로 보냅니다. 로그인과 스키마 예제는 브라우저에서 실행합니다.</p></div><div class="env"><span id="target">정적 데모</span><b id="origin"></b></div></div>
- <div class="matrix"><div class="matrix-head"><span>검증 항목</span><span>실행 방법</span><span>XC 연동 시 확인 위치</span><span></span></div>
- <a class="topic" href="../lab/waf/risk/"><span class="identity"><i class="glyph waf"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.8 5v6c0 5.5 4.1 9 8.2 11 4.1-2 8.2-5.5 8.2-11V5L12 2Zm-3.7 9.5 2.4 2.5 5-5.2"/></svg></i><span><strong>WAF · AI WAF</strong><small>Medium 비교 · 시그니처 탐지</small></span></span>
- <span class="task">일반 · High · High + Medium의 조치 비교</span><span class="where"><b>Security Analytics</b><small>req_risk · action · 시그니처 ID</small></span>
- <span class="go">열기 <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a><a class="topic" href="../lab/ato/"><span class="identity"><i class="glyph ato"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-11 10c.5-5 7.5-6.7 11-4m1-3h8v7h-8zm2 0v-2a2 2 0 1 1 4 0v2"/></svg></i><span><strong>ATO · 계정 보호</strong><small>로그인과 접근 제어</small></span></span>
- <span class="task">모의 로그인 전후의 화면 비교</span><span class="where"><b>Security Analytics</b><small>인증 요구와 접근 정책</small></span>
- <span class="go">열기 <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a><a class="topic" href="../lab/bot/"><span class="identity"><i class="glyph bot"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2ZM12 7V3m-2 0h4M8 12v2m8-2v2m-6 3h4M1 12v3m22-3v3"/></svg></i><span><strong>Advanced Bot Protection</strong><small>브라우저 분류</small></span></span>
- <span class="task">상품과 재고 조회 후 모의 구매</span><span class="where"><b>Bot Defense</b><small>브라우저 분류와 조치</small></span>
- <span class="go">열기 <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a><a class="topic" href="../lab/l7/"><span class="identity"><i class="glyph l7"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4.5 18 3-9H22"/></svg></i><span><strong>L7 DDoS</strong><small>정상 응답 시간</small></span></span>
- <span class="task">상태 파일과 쇼룸 조회 시간 측정</span><span class="where"><b>DDoS</b><small>시간대별 요청과 오류</small></span>
- <span class="go">열기 <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a><a class="topic" href="../discovery/"><span class="identity"><i class="glyph api"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7.5 7.5 0 1 1 15 0 7.5 7.5 0 1 1-15 0M16 16l6 6M7 11l2-2-2-2m5.5 5H15"/></svg></i><span><strong>API Discovery</strong><small>조회 경로 확인</small></span></span>
- <span class="task">상품 목록과 서로 다른 상품 조회</span><span class="where"><b>API Endpoints</b><small>학습 경로와 변수 처리</small></span>
- <span class="go">열기 <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a><a class="topic" href="../lab/schema/"><span class="identity"><i class="glyph schema"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5v18h3M16 3h3v18h-3M8 12l2.4 2.5L16 9"/></svg></i><span><strong>Schema Validation</strong><small>브라우저에서 형식 비교</small></span></span>
- <span class="task">정수와 문자열의 차이 확인</span><span class="where"><b>Security Analytics</b><small>API 검증 정책과 조치</small></span>
- <span class="go">열기 <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a><a class="topic" href="../lab/shadow/"><span class="identity"><i class="glyph shadow"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 11.8a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM12 6.8a6 6 0 1 1 0 10M10 10l2-2m-2 6 4-4m-2 6 2-2"/></svg></i><span><strong>Shadow API</strong><small>명세 밖 경로 비교</small></span></span>
- <span class="task">명세에 포함된 파일과 제외된 파일 조회</span><span class="where"><b>API Endpoints</b><small>Inventory와 Shadow 차이</small></span>
- <span class="go">열기 <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></div>
- <div class="after"><p><a href="../requests/">요청 기록</a>에서 실제 조회를 확인하세요. XC 탐지 여부는 연동 후 콘솔에서 확인합니다.</p><a class="spec-link" href="../openapi.json" download="moru-openapi.json">조회용 OpenAPI ↓</a></div></main>
-<noscript>조회와 모의 체험은 JavaScript가 켜져 있어야 동작합니다.</noscript>
+<body data-root="../" data-entry="xc-field">
+<a class="skip" href="#workspace">본문으로 이동</a>
+<header>
+  <div class="frame">
+    <a class="brand" href="../" aria-label="모루 홈"><svg aria-hidden="true" viewBox="0 0 32 26" width="29" height="24"><path fill="currentColor" d="M1 25V10a9 9 0 0 1 15-7 9 9 0 0 1 15 7v15h-7V10a2.25 2.25 0 1 0-4.5 0v15h-7V10A2.25 2.25 0 1 0 8 10v15Z"/></svg>MORU</a>
+    <span class="brandSub">XC 검증실</span>
+    <nav aria-label="바로가기">
+      <a href="previous.html" target="_blank" rel="noopener">기존 실습</a>
+      <button id="journal" aria-haspopup="dialog">요청 기록 <span id="total">0</span></button>
+      <a href="../" class="shop" target="_blank" rel="noopener">쇼핑몰 ↗</a>
+    </nav>
+  </div>
+</header>
+<noscript><p>검증실을 열려면 JavaScript가 필요합니다.</p></noscript>
+<div class="frame layout">
+<aside>
+  <div class="sideTitle"><b>검증 항목</b><span>05</span></div>
+  <nav id="menu" aria-label="시험 선택"></nav>
+  <div class="bundle">
+    <div class="count"><b id="summary">0 / 5</b> <span>대조 완료</span></div>
+    <div class="progress"><i id="progress"></i></div>
+    <button class="outline download" id="all">전체 5장 PPTX</button>
+    <p>미검증 항목도 현재 상태로 포함합니다.</p>
+  </div>
+</aside>
+<main id="workspace">
+  <div class="above">
+    <div class="host"><i aria-hidden="true"></i><b id="mode">주소 확인 중</b><code id="hostname"></code></div>
+    <div class="upperActions">
+      <a href="https://github.com/RaonL/moru-xc-lab/blob/main/XC-FIELD.md" target="_blank" rel="noopener noreferrer">상세 절차서 ↗</a>
+      <button class="ghost" id="reset">이 항목 초기화</button>
+    </div>
+  </div>
+  <p id="preview" hidden>미리 보기입니다. XC 실습 주소에서 <code>/lab/</code>을 열면 단계별 요청과 로그 대조를 사용할 수 있습니다.</p>
+  <div class="hero">
+    <div><div id="kicker"></div><h1 id="topic"></h1></div>
+    <div class="actions"><button class="outline" id="evidence">결과 JSON</button><button class="primary download" id="single">이 항목 PPTX</button></div>
+  </div>
+  <p class="goal" id="goal"></p>
+  <section class="bench">
+    <div class="sectionHead">
+      <div><h2>단계별 실행</h2><span id="stepNo"></span></div>
+      <button id="expand" class="text" aria-expanded="false" aria-controls="plan">설정·원복 순서 보기</button>
+    </div>
+    <div id="plan" hidden></div>
+    <nav id="stages" aria-label="비교 단계"></nav>
+    <div id="detail" aria-live="polite"></div>
+    <div id="desk"></div>
+    <div id="flash" hidden role="status"></div>
+  </section>
+  <section class="report">
+    <div class="sectionHead"><div><h2>결과 대조</h2><span id="badge"></span></div><button id="imagePick" class="text">+ 장표에 캡처 첨부</button></div>
+    <div class="tableWrap">
+      <table><thead id="thead"></thead><tbody id="tbody"></tbody></table>
+    </div>
+    <div id="verdict" role="status"></div>
+    <div id="criteria"></div>
+    <div id="review"></div>
+    <div id="shot" hidden><img alt="장표에 포함할 로컬 캡처"><div><b>장표 오른쪽에 삽입할 캡처</b><p>민감한 정보는 첨부 전에 가려 주세요. 이 파일은 PPTX에만 포함됩니다.</p></div><button class="outline" id="detach">제거</button></div>
+    <input id="screenshot" hidden type="file" accept="image/png,image/jpeg,image/webp">
+  </section>
+  <div class="foot"><span>모루는 XC 설정을 바꾸지 않습니다. 이 탭을 닫거나 새로고침하기 전에 결과를 저장하세요.</span><button id="next" class="text">다음 항목 →</button></div>
+</main>
+</div>
+<dialog id="logbook" aria-labelledby="logtitle">
+  <div class="sectionHead"><h2 id="logtitle">이 탭의 최근 요청</h2><button class="outline" id="dismiss">닫기</button></div>
+  <p>모루에서 기록한 최근 100건입니다. 원본 이벤트는 XC 콘솔에서 확인하세요.</p>
+  <div class="tableWrap"><table><thead><tr><th>시각 · KST</th><th>요청 경로</th><th>HTTP · 시간</th><th>요청 식별값</th></tr></thead><tbody id="loglines"></tbody></table></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
 <script src="../assets/site.js"></script>
+<script src="../assets/xc-records.js"></script>
+<script src="../assets/xc-slides.js"></script>
+<script src="../assets/xc-field.js"></script>
 </body></html>

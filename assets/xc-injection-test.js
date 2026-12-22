@@ -203,9 +203,11 @@
         footer{padding:6px 8px}
       }
       @media(max-height:380px){.tabs button{min-height:33px}.bar{padding-block:4px}footer{padding-block:2px}}
-      .open-tests{flex:none;margin:10px 12px 0;background:#1656b2;color:white;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-      .open-tests:hover{background:#10458e}
-      .open-tests span{font-weight:500;color:#eff8ff;font-size:12px}
+      .fieldlink,.open-tests{flex:none;margin:10px 12px 0;background:#1656b2;color:white;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:8px;text-decoration:none}
+      .fieldlink:hover{background:#10458e}
+      .fieldlink span,.open-tests span{font-weight:500;font-size:12px}
+      .open-tests{margin-top:6px;background:#eff5ff;color:#174686}
+      .open-tests:hover{background:#dfeaff}
       .suite{color:var(--ink);font:14px/1.54 system-ui,"Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;text-align:left;
         border:0;padding:0;position:fixed;inset:0;margin:auto;background:#fff;width:min(1130px,96vw);max-width:none;
         height:min(825px,94vh);height:min(825px,94dvh);max-height:none;overflow:hidden;border-radius:16px;
@@ -308,7 +310,7 @@
         .suite .stamp{font-size:11px}
         .stepbox{padding:12px}
       }
-      @media print{.suite,.open-tests{display:none}}
+      @media print{.suite,.open-tests,.fieldlink{display:none}}
 
       .suite .modes{display:flex;margin:12px 0;gap:4px;padding:3px;border-radius:9px;background:#ebf1f8;width:fit-content}
       .suite .modes button{color:#425975;font-size:13px;padding:8px 12px}
@@ -413,11 +415,16 @@
     const nav = add(panel,'nav',null,'tabs');
     nav.setAttribute('aria-label','진단 항목');
     let suite;
+    const fieldLink = add(panel,'a','XC 검증실','fieldlink');
+    fieldLink.href=new URL('/lab/#bot',location.origin).href;
+    fieldLink.target='_blank';
+    fieldLink.rel='noopener noreferrer';
+    add(fieldLink,'span','정책과 로그 대조 5개  →');
     const launch = button(panel,'항목별 비교 시험',()=>{
       if(!suite)suite=createSuite();
       suite.open();
     },'open-tests');
-    add(launch,'span','8개 항목  ·  증적 저장  →');
+    add(launch,'span','브라우저 실습 8개  →');
     const content = add(panel,'div',null,'content');
     const tabs = [], pages = [];
     for (const title of ['요약','변경 감지','API','성능','실습','WAF']) {
@@ -449,6 +456,7 @@
     function expand(isOpen) {
       panel.classList.toggle('small',!isOpen);
       nav.hidden = launch.hidden = content.hidden = footer.hidden = !isOpen;
+      fieldLink.hidden = !isOpen || /^\/lab\/(?:index\.html)?$/.test(location.pathname);
       nameText.textContent = isOpen ? '모루 보안 진단' : 'XC 보안 진단 · v'+version;
       toggle.setAttribute('aria-expanded',String(isOpen));
       label(toggle,isOpen?'진단 접기':'XC 보안 진단 펼치기');
