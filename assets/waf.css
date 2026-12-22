@@ -93,3 +93,35 @@
 #annotation-state{font-size:13px;color:var(--blue)}
 .cell .observed{font-size:11px;overflow-wrap:anywhere;color:#184989}
 @media(max-width:775px){#receipt .event-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#waf .test-modes{display:flex;gap:23px;align-items:center;border-bottom:1px solid #d5dfec;margin:0 0 16px}
+#waf .test-modes a{padding:3px 2px 10px;font-size:15px;font-weight:650;color:#4d627d;border-bottom:3px solid transparent;margin-bottom:-1px}
+#waf .test-modes a[aria-current],#waf .test-modes a:hover{color:#1555ce;border-bottom-color:currentColor}
+#waf .sample summary{font-size:12px;font-weight:550;color:#345d9c;font-variant-numeric:tabular-nums}
+#waf .sample summary:hover{text-decoration:underline}
+#waf .sample[open] summary{margin-bottom:6px}
+#waf .sample code{display:block;overflow-wrap:anywhere;white-space:pre-wrap;background:#f4f7fc;border-radius:5px;padding:7px 8px}
+#waf .cell.blocked{color:#b51f32}
+#waf .cell.blocked:hover{background:#ffe9eb}
+#waf .import-box{display:flex;margin-top:13px;padding:14px 18px;gap:8px 15px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:white}
+.import-box>div{flex:1 1 270px}
+.import-box strong{font-size:15px}
+.import-box p,.import-box output{font-size:13px;line-height:1.5;color:#445876;margin-top:3px;overflow-wrap:anywhere}
+.import-box output{color:#184989;flex-basis:100%}
+#import-note:empty{display:none}
+#event-evidence{font-weight:600;color:#184989;overflow-wrap:anywhere}
+#waf .slot{min-width:0}
+#waf .slot small{font-variant-numeric:tabular-nums}
+#waf .trial summary{overflow-wrap:anywhere}
+#waf .series-tools{flex-wrap:wrap}
+@media(min-width:776px){#receipt .event-fields{grid-template-columns:1fr .75fr 1.2fr 1fr auto}}
+@media(max-width:540px){
+  #waf .test-modes a{font-size:14px}
+  #waf .import-box{padding:12px}
+  #waf .import-box button{width:100%}
+  #waf .slot small{font-size:11px;overflow-wrap:anywhere}
+  #waf .cell{font-size:13px}
+  #waf .phases label{min-width:0;padding:9px 7px}
+  #waf .phases label span{font-size:13px}
+  #waf .phases label small{font-size:11px;white-space:normal}
+  #waf .step-title{display:flex}
+}

@@ -11,10 +11,12 @@ function render(){
     const row=document.createElement('div');row.className='entry';
     const waf=l.kind==='waf-comparison';
     const id=[l.support?'Support '+l.support:'', l.xc_id, l.rid, l.githubId?'GitHub '+l.githubId:'', l.edge].filter(Boolean).join(' / ')||'—';
-    const what=waf?['WAF',l.stage,l.action].join(' · '):l.scene+(l.step?' · '+l.step:'');
-    const vals=[kst(l.at),what,l.method+' '+l.path,l.status??(l.scene==='PAGE'?'—':'오류'),l.ms==null?'—':l.ms+' ms',id];
+    const what=waf?[l.suite==='signature-v1'?'시그니처':'WAF',l.stage,l.action].join(' · '):l.scene+(l.step?' · '+l.step:'');
+    const status=l.status??(l.scene==='PAGE'?'—':'오류');
+    const detail=waf?(l.observed?.action||(l.support?'ID 수신':l.control?'원본 JSON':'')):'';
+    const vals=[kst(l.at),what,l.method+' '+l.path,detail?status+' · '+detail:status,l.ms==null?'—':l.ms+' ms',id];
     for(const v of vals){const el=document.createElement('span');el.textContent=v;row.append(el)}
-    if(l.status>=400||l.support)row.children[3].className='issue';
+    if(l.status>=400||l.support||l.observed?.action==='block')row.children[3].className='issue';
     rows.append(row);
   }
   $('save').disabled=!entries.length; $('clear').disabled=!logs.length; if(!entries.length)rows.textContent='표시할 요청 기록이 없습니다.';

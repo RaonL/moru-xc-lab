@@ -1,0 +1,5 @@
+{
+  "service": "MORU",
+  "check": "signature-control-v1",
+  "ok": true
+}

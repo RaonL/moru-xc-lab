@@ -3,16 +3,42 @@
 // All requests use the site's own base path. No proxy, user-defined target or automatic run.
 const MoruWaf = (() => {
   const stages = Object.freeze({A:'일반 WAF', B:'AI · High', C:'AI · High + Medium', R:'원복 확인'});
+  const signatureMode=document.body.dataset.entry==='signature';
   const catalog = 'api/catalog.json';
-  const cases = [
+  const basicCases = [
     {code:'SHOP', name:'상품 검색', path:catalog, key:'q', value:'숨 01'},
     {code:'TEXT', name:'특수문자 검색', path:catalog, key:'q', value:"O'Reilly & SQL 입문"},
     {code:'INT', name:'정수 입력', path:catalog, key:'data', value:'{"sample":1}'},
     {code:'STR', name:'문자열 입력', path:catalog, key:'data', value:'{"sample":"1"}'},
     {code:'FORMAT', name:'구문 오류', path:catalog, key:'data', value:'{"sample":'},
     {code:'XC05B', name:'파일 확장자 대조', path:'xc-waf-demo/sample-5.exe'}
-  ].map((c,i)=>Object.freeze({...c,step:i+1}));
+  ];
+  // Non-executing HTML and plain textbook examples. The response is a fixed
+  // JSON document. There is no rendering, reflection, query engine or user input.
+  // IDs are candidates from the F5 catalog, not observed matches.
+  const samples = [
+    {code:'S0',name:'정상 대조',value:'MORU product 105',hint:'전용 JSON 응답 확인',ids:[]},
+    {code:'S1',name:'XSS · JSON 데이터 태그',value:'<script type="application/json">{"sku":105}</script>',hint:'실행 코드 없는 데이터 블록',ids:['200000098','200001475']},
+    {code:'S2',name:'XSS · 빈 프레임',value:'<iframe title="MORU"></iframe>',hint:'주소가 없는 HTML 요소',ids:['200000125']},
+    {code:'S3',name:'SQL · 상품 조회 예문',value:'SELECT name FROM demo_catalog WHERE item_id = 105',hint:'가상 상품을 찾는 교재 문장',ids:['200002997']},
+    {code:'S4',name:'SQL · 상수 조회 예문',value:'SELECT 1 FROM DUAL',hint:'숫자 1을 조회하는 교재 문장',ids:['200002620']}
+  ].map(c=>({...c,ids:Object.freeze(c.ids),path:'api/waf-check.json',key:'sample'}));
+  const cases=(signatureMode?samples:basicCases).map((c,i)=>Object.freeze({...c,step:i+1}));
   Object.freeze(cases);
+
+  // Keep the private lab name out of the public demo. A client-side origin
+  // guard prevents accidental sends on other deployments, not access control.
+  let verifiedOrigin='';
+  async function checkOrigin() {
+    if(location.protocol!=='https:'||direct(location.hostname))return false;
+    if(!signatureMode)return true;
+    if(!crypto.subtle||window.top!==window.self)return false;
+    const bytes=new TextEncoder().encode(location.origin);
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    const ok=btoa(String.fromCharCode(...hash))==='YZr+GZY6oar7fHcoq2Id3noZReVh355NF/MZswV0qYI=';
+    if(ok)verifiedOrigin=location.origin;
+    return ok;
+  }
 
   function shortId() {
     return Array.from(crypto.getRandomValues(new Uint8Array(6)),
@@ -29,6 +55,9 @@ const MoruWaf = (() => {
     if(!c || !Object.hasOwn(stages,stage) || !/^[A-F0-9]{12}$/.test(run)) throw Error('Invalid selection');
     if(siteRoot.origin!==location.origin || siteRoot.protocol!=='https:' || direct(siteRoot.hostname)) {
       throw Error('Open the lab on your HTTPS load balancer');
+    }
+    if(signatureMode && (siteRoot.origin!==verifiedOrigin || siteRoot.pathname!=='/' || (stage==='R'&&code!=='S0'))){
+      throw Error('This control belongs to the lab origin');
     }
     const url=new URL(c.path,siteRoot);
     const trace='M-'+stage+'-'+shortId();
@@ -52,7 +81,8 @@ const MoruWaf = (() => {
       host:url.host, scene:'WAF', kind:'waf-comparison', stage, stageLabel:stages[stage],
       action:code, name:c.name, step:c.step, method:'GET', path:url.pathname,
       xc_id:trace, xc_run:run, xc_case:code, xc_stage:stage,
-      input:code==='SHOP'?(params.get('q')===c.value?'default':'custom'):code
+      input:code==='SHOP'?(params.get('q')===c.value?'default':'custom'):code,
+      ...(signatureMode?{suite:'signature-v1',referenceIds:c.ids,originalQuery:c.value}:{})
     };
     return {url,request,meta};
   }
@@ -61,11 +91,19 @@ const MoruWaf = (() => {
     const plain=raw.slice(0,32768).replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ');
     info.support=plain.match(/support\s*id\s*(?:is|:)?\s*([a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}|\d{6,28})\b/i)?.[1]||null;
     if(info.support) return 'Support ID 확인 · XC 이벤트 대조 필요';
+    if(/One More Step|complete the security check|please complete the captcha/i.test(plain)){
+      info.challenge=true;
+      return '보안 확인 화면 수신 · 브라우저에서 인증 상태를 확인하세요.';
+    }
     if(info.status===404 && info.action==='XC05B') return '파일 없음 · 원본 응답 여부 확인';
     if(info.status<200 || info.status>=300) return 'HTTP 오류 · XC 로그 확인';
     if(info.action==='XC05B') return '응답 수신 · XC 로그 확인';
     let data;
     try { data=JSON.parse(raw); } catch { return 'JSON 이외의 응답 · 로그 확인'; }
+    if(info.suite==='signature-v1'){
+      info.control=info.status===200 && data?.check==='signature-control-v1' && data.service==='MORU' && data.ok===true;
+      return info.control?'전용 JSON 수신 · 탐지 및 허용 여부는 XC에서 확인':'예상한 검증용 JSON과 다름';
+    }
     if(!Array.isArray(data?.products)) return '예상한 상품 목록 없음';
     info.catalog=true;
     if(info.action==='SHOP'||info.action==='TEXT') {
@@ -106,5 +144,5 @@ const MoruWaf = (() => {
     }
     return info;
   }
-  return Object.freeze({stages,cases,shortId,direct,makeRequest,send});
+  return Object.freeze({stages,cases,shortId,direct,makeRequest,send,checkOrigin,signatureMode});
 })();

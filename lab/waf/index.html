@@ -7,7 +7,7 @@
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/base.css">
 <link rel="stylesheet" href="../../assets/lab.css">
-<link rel="stylesheet" href="../../assets/waf.css">
+<link rel="stylesheet" href="../../assets/waf.css?v=2">
 </head>
 <body data-root="../../" data-entry="waf" class="lab waf-page">
 <a class="skip" href="#test">본문으로 건너뛰기</a>
@@ -18,6 +18,10 @@
  <div class="bench">
  <aside><nav aria-label="검증 항목"><a href="../../lab/waf/" aria-current="page"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.8 5v6c0 5.5 4.1 9 8.2 11 4.1-2 8.2-5.5 8.2-11V5L12 2Zm-3.7 9.5 2.4 2.5 5-5.2"/></svg>WAF · AI WAF</a><a href="../../lab/ato/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-11 10c.5-5 7.5-6.7 11-4m1-3h8v7h-8zm2 0v-2a2 2 0 1 1 4 0v2"/></svg>ATO · 계정 보호</a><a href="../../lab/bot/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2ZM12 7V3m-2 0h4M8 12v2m8-2v2m-6 3h4M1 12v3m22-3v3"/></svg>Advanced Bot Protection</a><a href="../../lab/l7/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4.5 18 3-9H22"/></svg>L7 DDoS</a><a href="../../discovery/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7.5 7.5 0 1 1 15 0 7.5 7.5 0 1 1-15 0M16 16l6 6M7 11l2-2-2-2m5.5 5H15"/></svg>API Discovery</a><a href="../../lab/schema/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5v18h3M16 3h3v18h-3M8 12l2.4 2.5L16 9"/></svg>Schema Validation</a><a href="../../lab/shadow/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 11.8a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM12 6.8a6 6 0 1 1 0 10M10 10l2-2m-2 6 4-4m-2 6 2-2"/></svg>Shadow API</a></nav></aside>
  <section class="panel" id="waf" aria-labelledby="waf-title">
+  <div class="test-modes" role="navigation" aria-label="WAF 검증 선택">
+    <a href="../../lab/waf/signatures/">시그니처 탐지</a>
+    <a href="../../lab/waf/" aria-current="page">기본 요청 비교</a>
+  </div>
   <div class="title-line">
     <h1 id="waf-title">WAF · AI WAF 비교</h1>
     <div class="series-tools">
@@ -25,22 +29,22 @@
       <button id="save-series" type="button" disabled>JSON 저장</button>
     </div>
   </div>
-  <p class="setup">XC에 적용한 정책을 선택한 뒤 같은 요청을 한 건씩 보내세요. 아래 선택은 기록에만 쓰입니다.</p>
+  <p class="setup">검색어와 파일 확장자에 대한 정책별 응답을 확인합니다. XSS와 SQL 항목은 위의 시그니처 탐지에서 실행하세요.</p>
   <p id="connection-note" role="status" hidden></p>
   <fieldset id="phase-list">
-    <legend><b>1</b> 현재 적용한 정책</legend>
+    <legend><b>1</b> XC에 적용한 정책 선택</legend>
     <div class="phases">
       <label><input type="radio" name="phase" value="A"><span><b>A</b> 일반 WAF<small>Enhance with AI 꺼짐</small></span></label>
       <label><input type="radio" name="phase" value="B"><span><b>B</b> AI WAF<small>High</small></span></label>
       <label><input type="radio" name="phase" value="C"><span><b>C</b> AI WAF<small>High + Medium</small></span></label>
-      <label><input type="radio" name="phase" value="R"><span><b>R</b> 원복 확인<small>기존 정책 재연결</small></span></label>
+      <label><input type="radio" name="phase" value="R"><span><b>R</b> 원복 확인<small>기존 설정 복구</small></span></label>
     </div>
   </fieldset>
   <div class="step-title">
     <h2><b>2</b> 요청별 비교</h2>
     <span id="progress">정책을 선택하세요.</span>
   </div>
-  <p class="safe-note">버튼 한 번에 GET 한 건을 보냅니다. 검색어와 예제는 URL에 실리므로 개인정보나 비밀번호를 넣지 마세요.</p>
+  <p class="safe-note">단계 선택은 기록용입니다. 한 번에 GET 한 건을 보냅니다. URL에 남는 검색어에 개인정보를 넣지 마세요.</p>
   <div class="compare" id="waf-matrix">
     <div class="line cols" aria-hidden="true">
       <span>검증 항목</span><span data-col="A">A · 일반</span><span data-col="B">B · High</span><span data-col="C">C · 두 등급</span><span data-col="R">R · 원복</span><span>실행</span>
@@ -48,18 +52,29 @@
     <div id="waf-rows"></div>
   </div>
   <div id="live" role="status" aria-live="polite" aria-atomic="true">전송한 요청이 없습니다.</div>
+  <div class="import-box">
+    <div>
+      <strong>XC 이벤트 대조</strong>
+      <p>Security Analytics → Events에서 받은 JSON을 선택하세요. 로그는 이 탭에서만 읽습니다.</p>
+    </div>
+    <input hidden id="event-files" type="file" accept=".json,application/json" multiple>
+    <button type="button" class="quiet" id="import-events" disabled>XC JSON 불러오기</button>
+    <output id="import-note" role="status"></output>
+  </div>
   <section id="result" aria-labelledby="last-title">
     <div class="result-top"><h2 id="last-title">요청 상세</h2><a href="../../requests/">전체 요청 기록 →</a></div>
     <p id="series-summary"></p>
     <div id="receipt" hidden>
       <div id="receipt-top"></div>
       <div id="receipt-values"></div>
+      <p id="event-evidence"></p>
       <details class="annotate">
-        <summary>XC 이벤트 대조 결과 입력</summary>
-        <p>현재 선택한 요청의 콘솔 증적만 입력하세요. 이 탭의 기록과 JSON에만 반영됩니다.</p>
+        <summary>XC 이벤트 대조 결과 수동 입력</summary>
+        <p>이벤트에서 확인한 값만 적으세요. 시그니처 번호 여러 개는 쉼표로 구분합니다. 수동 입력은 이 탭과 내보낸 JSON에만 반영됩니다.</p>
         <div class="event-fields">
           <label>Action<select id="event-action"><option value="">미기록</option><option>이벤트 미확인</option><option>block</option><option>report</option><option>allow</option><option>기타</option></select></label>
           <label>Risk Score<input type="number" id="event-risk" min="0" max="100" step="1" placeholder="미확인"></label>
+          <label>Signature ID<input id="event-ids" type="text" placeholder="미확인" maxlength="155" autocomplete="off"></label>
           <label>ML 기여 근거<select id="event-ml"><option value="">미확인</option><option>기여 근거 있음</option><option>미호출 명시</option></select></label>
           <button type="button" id="annotate">기록 반영</button>
         </div>
@@ -81,6 +96,7 @@
 </section></div></main>
 <noscript>비교 요청을 보내려면 JavaScript를 켜세요.</noscript>
 <script src="../../assets/site.js"></script>
-<script src="../../assets/waf-core.js"></script>
-<script src="../../assets/waf.js"></script>
+<script src="../../assets/waf-core.js?v=2"></script>
+<script src="../../assets/waf-evidence.js?v=2"></script>
+<script src="../../assets/waf.js?v=2"></script>
 </body></html>
