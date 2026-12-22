@@ -1,0 +1,22 @@
+{
+  "screenings": [
+    {
+      "id": 1,
+      "time": "14:00",
+      "room": "A",
+      "remaining": 12
+    },
+    {
+      "id": 2,
+      "time": "17:00",
+      "room": "B",
+      "remaining": 4
+    },
+    {
+      "id": 3,
+      "time": "20:00",
+      "room": "C",
+      "remaining": 0
+    }
+  ]
+}

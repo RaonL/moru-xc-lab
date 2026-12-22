@@ -1,0 +1,27 @@
+
+.shop .studio .copy{opacity:1}
+.shop .lab-link{border:1px solid #c8cbd0;border-radius:6px;padding:10px 14px;font-weight:500}
+.shop .lab-link span{padding-left:5px}
+.shop .commerce{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(38px,7vw,92px);max-width:1100px;min-height:100dvh;margin:auto;padding:110px 36px 64px;text-align:left}
+.commerce .visual{background:linear-gradient(165deg,#fafafa,#eee);border-radius:8px}
+.commerce .mini{height:clamp(340px,62dvh,650px);padding:50px 0;margin:0}
+.commerce h1{font-size:clamp(28px,3vw,44px);margin:24px 0 16px}
+.commerce p,.commerce .return{color:var(--text-meta)}
+.commerce .return{display:inline-block;font-size:14px}
+.commerce .pick{margin-top:28px;display:block}
+.commerce select{display:block;width:100%;background:white;border:1px solid #b6bbc2;border-radius:5px;padding:12px;margin:6px 0 18px;color:var(--text);font-size:16px}
+.price,.slot{display:flex;justify-content:space-between;padding:16px 0;align-items:center;border-top:1px solid #e3e4e6}
+.price strong{font-size:22px;font-weight:500}
+.shop-actions{display:flex;gap:10px;margin:24px 0 16px;flex-wrap:wrap}
+.shop-actions button{flex:1;min-width:132px;padding:0 8px;font-size:15px;height:46px}
+.slot button{min-width:120px}
+#receipt:not(:empty){margin-top:18px;border-left:3px solid var(--text);background:var(--bg-alt);padding:15px;color:var(--text)}
+@media(max-width:767px){
+ .shop header>.aux{display:flex;margin-left:auto;margin-right:12px}
+ .shop .commerce{display:block;padding:78px 22px 48px}
+ .commerce .mini{height:240px;padding:22px 0}
+ .commerce .visual{margin-bottom:20px}
+ .commerce h1{margin:14px 0}
+}
+
+.studio h1,.snap h2 {font-weight: 600} .caption{line-height:1.65} #receipt{overflow-wrap:anywhere}.commerce h1{line-height:1.28} .cards .pair a{white-space:nowrap}

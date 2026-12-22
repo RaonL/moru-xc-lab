@@ -1,0 +1,210 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MORU 정적 조회 예제",
+    "version": "1.0.0",
+    "description": "상품과 쇼룸의 예제 파일 경로입니다. 비교를 위해 미리보기 경로는 제외했습니다."
+  },
+  "servers": [
+    {
+      "url": "/moru-xc-lab"
+    }
+  ],
+  "paths": {
+    "/health.json": {
+      "get": {
+        "summary": "상태 파일",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "정적 JSON 문서",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "파일을 찾을 수 없음"
+          }
+        }
+      }
+    },
+    "/api/products.json": {
+      "get": {
+        "summary": "기본 상품",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "정적 JSON 문서",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "파일을 찾을 수 없음"
+          }
+        }
+      }
+    },
+    "/api/catalog.json": {
+      "get": {
+        "summary": "전체 상품",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "정적 JSON 문서",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "파일을 찾을 수 없음"
+          }
+        }
+      }
+    },
+    "/api/products/{id}.json": {
+      "get": {
+        "summary": "상품 상세",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                101,
+                102,
+                103,
+                104,
+                105,
+                106
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "정적 JSON 문서",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "파일을 찾을 수 없음"
+          }
+        }
+      }
+    },
+    "/api/stock/{id}.json": {
+      "get": {
+        "summary": "상품별 재고",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                101,
+                102,
+                103,
+                104,
+                105,
+                106
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "정적 JSON 문서",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "파일을 찾을 수 없음"
+          }
+        }
+      }
+    },
+    "/api/screenings.json": {
+      "get": {
+        "summary": "쇼룸 시간표",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "정적 JSON 문서",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "파일을 찾을 수 없음"
+          }
+        }
+      }
+    },
+    "/api/screenings/{id}.json": {
+      "get": {
+        "summary": "회차별 잔여 좌석",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "정적 JSON 문서",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "파일을 찾을 수 없음"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
+<meta name="description" content="모루 숨 01 정적 데모 상점과 XC 검증실. 제품 화면과 정적 JSON 조회를 체험합니다.">
+<title>요청 기록 | 모루 데모</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body data-root="../" data-entry="record" class="lab">
+<a class="skip" href="#test">본문으로 건너뛰기</a>
+ <header class="lab-head"><div class="frame">
+ <a href="../lab/" class="lab-logo"><span class="brand">모루</span><strong>XC 검증실</strong></a>
+ <nav aria-label="검증실 메뉴"><a href="../lab/" ><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zm11 0h7v7h-7zm0 11h7v7h-7zM3 14h7v7H3z"/></svg>검증 목록</a><a href="../requests/" aria-current="page"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7m-2-7 4-.5m-4 .5L2 7m10 0v5l3 2"/></svg>요청 기록 <span id="total">0</span></a></nav>
+ <a class="go-shop" href="../"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg>쇼핑몰</a></div></header><main id="test" class="frame work"><div class="lead"><div><h1>요청 기록</h1><p>이 탭에서 연 화면과 실제 파일 요청을 최대 100건까지 표시합니다.</p></div><div class="env"><span id="target">정적 데모</span><b id="origin"></b></div></div>
+ <div class="controls"><label><span class="sr">기록 필터</span><select id="filter"><option value="">모든 항목</option><option value="PAGE">PAGE · 화면 이동</option><option value="SHOP">SHOP · 상점</option><option value="WAF">WAF · 웹 요청</option><option value="BOT">BOT · 봇 방어</option><option value="L7">L7 · 가용성</option><option value="API">API · Discovery</option><option value="SHADOW">SHADOW · 명세 밖 경로</option></select></label><span id="count" aria-live="polite"></span><button id="save">JSON 저장</button><button id="clear">기록 지우기</button></div>
+ <div class="matrix" id="records"><div class="entry labels"><span>시각 (KST)</span><span>항목</span><span>요청 경로</span><span>HTTP</span><span>소요 시간</span><span>요청 ID / XC 위치</span></div><div id="rows"></div></div>
+ <p class="note">Support ID가 있으면 XC 이벤트의 req_id와 대조하세요. 화면 이동은 상태와 시간을 비워 둡니다. 브라우저 안에서 실행한 예제는 기록하지 않습니다.</p></main>
+<noscript>조회와 모의 체험은 JavaScript가 켜져 있어야 동작합니다.</noscript>
+<script src="../assets/site.js"></script>
+<script src="../assets/history.js"></script>
+</body></html>
