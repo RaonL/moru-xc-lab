@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>MUD 자동 차단 검증 · 모루 XC 검증실</title>
+<link rel="icon" href="../../assets/icon.svg"><link rel="stylesheet" href="../../assets/xc-mud.css?v=1"></head>
+<body data-root="../../" data-entry="mud">
+<header><div class="wrap bar"><a class="brand" href="../"><img src="../../assets/icon.svg" width="30" height="30" alt=""> MORU</a><a class="home" href="../">XC 검증실</a><span class="grow"></span><span id="env">주소 확인 중</span></div></header>
+<main class="wrap">
+<div class="bar title"><div><small>F5 XC　/　MALICIOUS USER DETECTION</small><h1>악성 사용자 자동 차단 검증</h1></div>
+<div class="bar"><button id="save">결과 JSON</button><button id="new">새 시험</button></div></div>
+<p class="intro">시험 경로에서 접근 거부를 발생시킨 뒤, 같은 IP의 정상 요청까지 XC가 일시 차단하는지 확인합니다.</p>
+<div id="preview" hidden>미리 보기입니다. XC 도메인에서 /lab/mud/ 경로를 여세요.</div>
+<div class="grid">
+<aside><nav aria-label="검증 순서">
+<button data-step="0"><b>01</b> 변경 전 확인</button>
+<button data-step="1"><b>02</b> 탐지 신호 생성</button>
+<button data-step="2"><b>03</b> 자동 차단 대조</button>
+<button data-step="3"><b>04</b> 원복 확인</button>
+</nav>
+<div class="side"><b>시험 경로</b><code>/api/mud-signal.json</code><p>서비스 정책으로 거부</p>
+<b>정상 대조 경로</b><code>/api/mud-check.json</code><p>거부 규칙에서 제외</p></div>
+<a href="https://github.com/RaonL/moru-xc-lab/blob/main/MUD.md" target="_blank" rel="noopener noreferrer">설정 및 원복 절차서 ↗</a></aside>
+<div class="work">
+<section class="card">
+<div class="bar head"><h2 id="stepTitle">변경 전 확인</h2><span class="grow"></span><span class="pill" id="run"></span></div>
+<div class="pad" data-panel="0">
+<p>XC 설정을 바꾸기 전 두 파일을 한 번씩 조회합니다. Requests에서 출발지 IP를 확인하고, Malicious Users에서 해당 IP의 기존 활동을 확인하세요.</p>
+<div class="warn">클라이언트 IP가 식별 기준입니다. 다른 사용자의 접속에도 영향을 줄 수 있으니 회사 공용 NAT에서는 실행하지 마세요. 시험 전용 회선을 쓰고, 관리 콘솔은 별도 회선에서 열어 두세요.</div>
+<div class="bar"><button data-send="P" class="primary">기준 조회 · 2건</button><button data-step="1">설정 순서 보기 →</button></div>
+<div id="base" class="status"></div></div>
+<div class="pad" data-panel="1" hidden>
+<details open><summary>XC에서 시험 정책 연결하기</summary>
+<ol><li>LB 설정과 기존 정책 순서를 백업합니다. Active Service Policies가 0건인 경우에만 아래 순서를 사용하세요.</li>
+<li>Custom Rule List를 만들고 시험 IP /32의 GET <code>/api/mud-signal.json</code>만 Deny로 설정합니다. Log Rule Evaluation은 끕니다.</li>
+<li>해당 LB에서만 Apply Specified Service Policies를 선택하고 <b>① moru-mud-deny → ② ves-io-allow-all</b> 순서로 저장합니다. 두 번째 정책이 빠지면 정상 경로도 막힐 수 있습니다.</li></ol></details>
+<label><input type="checkbox" id="armed">전용 IP를 확인하고 설정을 백업했습니다. 시험 규칙과 후속 허용 정책을 순서대로 연결했습니다.</label>
+<div class="bar"><button data-send="A">정상 경로 확인 · 1건</button><button data-send="S" class="primary">거부 확인 · 1건</button></div>
+<p>Security Analytics → Events에서 해당 요청의 Service Policy 거부를 확인하세요. 이미 High이거나 차단되면 추가 전송 없이 03으로 이동합니다.</p>
+<label><input type="checkbox" id="deny">같은 xc_id의 이벤트에서 moru-mud-deny 규칙의 실제 거부를 확인했습니다.</label>
+<div class="bar"><button data-send="B">추가 신호 · 최대 5건</button><button id="stop" hidden>중지</button><button data-step="2">자동 차단 대조 →</button></div>
+<div id="signalState" class="status"></div></div>
+<div class="pad" data-panel="2" hidden>
+<p>Malicious Users에서 시험 IP의 새 Timeline을 봅니다. 정상 경로를 조회한 뒤 Requests에서 같은 xc_id의 상세 JSON을 복사하세요. 등급이 오르지 않아도 대조할 수 있습니다.</p>
+<div class="bar"><button data-send="C" class="primary">정상 대조 · 1건</button><span id="cid"></span><button id="copy">xc_id 복사</button></div>
+<label><input type="checkbox" id="high">이번 시험 IP의 High 기록과 같은 IP의 정상 대조 요청을 확인했습니다. 수동 Block User는 사용하지 않았습니다.</label>
+<details open><summary>Requests → 해당 행 펼치기 → JSON</summary>
+<p>선택한 C 요청의 상세 JSON 한 건을 붙여 넣습니다. 원문은 브라우저 안에서만 읽고 저장하지 않습니다. HTTP 403이나 Support ID만으로 판정하지 않습니다.</p>
+<textarea id="raw" rows="4" maxlength="500000" aria-label="XC 요청 로그 JSON" spellcheck="false" autocomplete="off" placeholder="Requests JSON 한 건 · Security Analytics 이벤트 제외"></textarea>
+<div class="bar"><button id="match">JSON 대조</button><button id="clear">입력 지우기</button><button data-step="3">원복 순서 →</button></div></details>
+<div class="status" id="matchState" role="status"></div></div>
+<div data-panel="3" class="pad" hidden>
+<ol><li>전송을 멈추고 JSON과 XC 증적을 저장합니다. 이 탭은 그대로 두세요.</li><li>LB의 Service Policies를 백업값인 <b>Apply Namespace Service Policies</b>로 복원하고 저장합니다. 연결 해제 후 이번에 만든 미사용 정책만 삭제합니다.</li>
+<li>일시 차단과 위험도 하락에는 시간이 걸릴 수 있습니다. 대기 후 두 경로를 확인합니다. 허용 목록을 추가하지 마세요.</li></ol>
+<label><input type="checkbox" id="back">XC에서 기존 서비스 정책과 MUD 설정을 다시 확인했습니다.</label>
+<div class="bar"><button data-send="R" class="primary">원복 조회 · 2건</button><button id="saveEnd">결과 JSON</button></div><div class="status" id="restored"></div></div>
+<div id="msg" role="status" aria-live="polite"></div>
+</section>
+<section class="card"><div class="bar head"><h2>검증 결과</h2><span class="grow"></span><span id="badge" class="pill">대기</span></div>
+<div class="pad facts"><div><small>서비스 정책 거부</small><strong id="sig"></strong></div><div><small>정상 경로의 사용자 조치</small><strong id="mum"></strong></div><div><small>원복 후 두 파일</small><strong id="res"></strong></div></div>
+<div class="scroll"><table><thead><tr><th>시각 · KST</th><th>단계 / 경로</th><th>HTTP / 본문</th><th>xc_id · 선택해서 대조</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="pad foot">동일 탭에만 기록됩니다. C 행의 식별값을 누르면 그 요청을 다시 대조할 수 있습니다. 화면을 새로고침하면 차단 중에 검증실이 열리지 않을 수 있습니다.</p>
+</section>
+</div></div></main>
+<script src="../../assets/xc-mud.js?v=1"></script></body></html>
