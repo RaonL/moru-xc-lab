@@ -116,3 +116,52 @@ td.empty{color:#718199}
 #logbook .tableWrap{max-height:56dvh;overflow:auto}
 #logbook th{position:sticky;top:0}#logbook th:nth-child(3){width:18%}
 #logbook td:last-child{font-family:Consolas,monospace;word-break:break-all;user-select:all}
+
+/* Measurements use a fixed reading order for A, B, C, and rollback. */
+.ai-panel #stages button{display:grid;grid-template-columns:auto auto;gap:2px 8px;justify-items:start;align-items:center;padding:11px 7px}
+.ai-panel #stages small{grid-row:1 / 3;width:26px;height:26px;font-size:12px}
+.ai-panel #stages span{font-size:14px;font-weight:710}
+.ai-panel #stages em{font-weight:500;line-height:1.4;font-style:normal;font-size:12px;color:#566b83}
+.ai-panel #stages .recorded em,.risk-proof{color:var(--jade)}
+.ai-panel #stages button[aria-current=step]{box-shadow:inset 0 -3px #1859bd}
+.ai-panel #detail{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 15px}
+.ai-panel #detail p{font-size:13px}
+.ai-panel #detail h3{margin:0}
+.ai-panel #desk{padding-top:8px;padding-bottom:14px}
+.risk-ack,.risk-trace,.risk-read,.risk-paste,.risk-send{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.risk-ack{cursor:pointer;color:#123e75;font-size:13px;margin-bottom:12px}
+.risk-ack input{width:17px;height:17px;accent-color:#1859bd;margin:0}
+.risk-ack span,.risk-read span,.risk-send span,.risk-trace,.risk-proof{font-size:12.5px;color:#50647b}
+.risk-actions,#riskDelta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));border:1px solid #d3e0e9;border-radius:9px;overflow:hidden}
+.risk-request{min-width:0;padding:13px 16px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.risk-request+.risk-request{border-left:1px solid #d3e0e9}
+.risk-request b{display:block;letter-spacing:0;color:#193555}
+.risk-request code{color:#49617c;overflow-wrap:normal}
+.risk-send{justify-content:flex-end;gap:8px}.risk-send button,.risk-read button,.risk-paste button{font-size:13px;white-space:nowrap;padding:9px 13px}
+.risk-send span{font-size:12px}
+.risk-trace{padding:10px 0;border-bottom:1px solid #e5ebf0}
+.risk-trace code{user-select:all;font-size:12px}
+.risk-read{padding-top:9px}.risk-read button{margin-left:auto}
+.ai-panel details.risk-input{padding:0;margin:4px 0 0;border:0}.risk-paste textarea{margin:0;font-size:12px;flex:1;min-width:min(240px,100%);min-height:60px;height:60px}
+.risk-paste{margin-top:8px}.risk-proof{padding-top:6px}
+.risk-files{margin-top:10px;padding-top:8px}.risk-files summary{color:#526b84;font-weight:540;font-size:12px}
+.ai-panel .report{margin-top:14px}
+.ai-panel .report td{padding-block:9px}
+.ai-panel .report td[data-action=block]{color:#a03a1b;font-weight:740}
+.ai-panel .report td[data-action=report],.ai-panel .report td[data-action=allow]{color:#006854;font-weight:740}
+.ai-panel .report td small{font-weight:450}
+#riskDelta{border:0;border-radius:0;border-bottom:1px solid #e0e8ee}
+#riskDelta>div{display:flex;gap:16px;padding:11px 22px;color:#405976;background:#f7fafc;align-items:center;font-size:13px}
+#riskDelta>div+div{border-left:1px solid #dde6ed}
+#riskDelta strong{color:#164c91;white-space:nowrap}
+#riskDelta [data-changed=true] span{font-weight:710;color:#006854}
+@media(max-width:860px){
+ .risk-request+.risk-request,#riskDelta>div+div{border-left:0;border-top:1px solid #d3e0e9}
+ .ai-panel #stages{grid-template-columns:1fr 1fr;display:grid}
+ .ai-panel #stages button{min-width:0;justify-content:start;padding:10px 12px}
+ .ai-panel #stages span{font-size:12px}
+ .risk-ack span{display:block;width:100%}
+ .risk-send button{padding:8px 12px}
+ .risk-read button{margin-left:0}.ai-panel #riskDelta{grid-template-columns:1fr}
+}
+

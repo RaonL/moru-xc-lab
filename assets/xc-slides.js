@@ -90,7 +90,7 @@ const XCSlides=(()=>{
       label(name+' 내용',t,132,375+i*34,793,27,13,'253C56');
     });
     label('관측 시간',r.first?'KST    '+r.first+(r.first!==r.last?'   –   '+r.last:''):'실측 기록 없음',35,490,480,26,11,'546779');
-    label('자료 출처',r.key==='ai'?'MORU-RISK    /    운영자 정책 확인 및 이벤트 대조':'MORU    /    브라우저·터미널 기록 및 XC 대조',520,490,405,26,11,'546779',false,'r');
+    label('자료 출처',r.key==='ai'?'MORU    /    정책 설정 화면과 XC 이벤트 대조':'MORU    /    브라우저·터미널 기록 및 XC 대조',520,490,405,26,11,'546779',false,'r');
     return xml+'<p:sld '+ns+'><p:cSld><p:spTree>'+body.join('')+'</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>';
   }
 

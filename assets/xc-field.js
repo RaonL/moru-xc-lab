@@ -98,20 +98,26 @@
       ]
     },
     {
-      key:'ai',nav:'AI WAF',sub:'일반 · High · High+Medium',name:'AI WAF 위험 등급 비교',title:'일반 WAF와 AI WAF의 Medium 요청 처리 비교',
-      goal:'기존 검증실에서 확보한 한 회차의 요청과 WAF 이벤트를 다시 대조합니다. 저장된 판정 문구는 사용하지 않습니다.',
+      key:'ai',nav:'AI WAF 비교',sub:'일반 · High · High + Medium',name:'일반 WAF와 AI WAF 비교',title:'위험도 정책에 따른 WAF 조치 비교',
+      goal:'같은 두 파일을 단계마다 한 번씩 조회하고, XC가 기록한 요청 위험도와 실제 조치를 비교합니다.',
       docs:wafDoc,location:eventPath,
-      rule:'같은 시험 정책과 활성 시그니처 200100019에서 B·C 모두 req_risk=medium이어야 합니다. B의 report 또는 allow와 C의 block을 대조합니다.',
-      proof:'단계별 설정은 운영자가 확인합니다. 위험 점수만으로 등급이나 ML 기여도를 추정하지 않습니다.',
-      checks:['시험 전 정책과 연결 백업','세 단계별 설정 화면 대조','기존 정책 연결과 원복 확인'],
+      rule:'B와 C 모두 같은 활성 시그니처 200100019와 req_risk=medium이 필요합니다. B의 보고·허용과 C의 차단을 대조합니다.',
+      proof:'위험도는 req_risk, 실제 조치는 action입니다. HTTP 200이나 점수만으로 차단 여부를 판정하지 않습니다.',
+      checks:['변경 전 설정 백업','단계별 정책 화면 확인','기존 AI 설정 복구 확인'],
       plan:[
-        '기존 Medium 비교에서 한 회차의 M0 정상 대조와 M1 결과, 연결된 WAF 로그를 준비합니다. 이 페이지에서는 그 기록만 분석합니다.',
-        'A는 일반 WAF, B는 High, C는 High + Medium입니다. 단계 이름만으로 설정을 입증할 수 없으므로 각 단계의 실제 정책 화면을 확보합니다.',
-        '각 단계의 M1에 단일 WAF 이벤트를 연결한 뒤 기존 화면에서 JSON 저장을 선택하세요. R에는 기존 정책 복구 후의 정상 대조 결과가 필요합니다.',
-        '이 화면의 MORU-RISK 불러오기로 전체 회차를 읽고, 대조 요청과 실제 조치, 위험 등급, 단일 시그니처, 정책 이름을 확인합니다. 판단할 수 없으면 해당 사유를 그대로 남깁니다.'
+        '적용 범위부터 확인하세요. 기본 WAF를 상속하는 모든 경로에 변경이 반영됩니다. 시험 중 다른 사용자의 영향을 확인하고 기존 설정을 보관하세요.',
+        'Web App & API Protection → Manage → App Firewall에서 두 경로가 쓰는 WAF를 선택합니다. Blocking과 시그니처, 예외는 유지합니다.',
+        'A는 Enhance with AI 끔, B는 켬과 High, C는 켬과 High + Medium입니다. XC에서 해당 단계만 저장하고 적용된 것을 확인하세요. 검증실에서는 설정을 저장할 수 없습니다.',
+        '단계마다 M0 정상 응답 확인 → M1 조회 → Security Analytics의 WAF 이벤트 JSON 대조 → 결과 JSON 저장 순서로 진행하세요.',
+        'R은 백업한 AI 옵션과 위험도 기준을 모두 복구한 뒤 M0을 한 번 조회합니다. 응답만으로 정책 복구 여부를 단정할 수 없습니다.'
       ],
-      cols:['정책 단계','대조 · 응답','req_risk · 조치','근거'],
-      steps:[['A','일반 WAF','기준 정책의 실제 조치 확인'],['B','High','High만 차단하는 정책의 Medium 조치 확인'],['C','High + Medium','Medium까지 포함했을 때 실제 차단 확인'],['R','원복','기존 연결과 정상 대조 결과 확인']].map(([k,l,t])=>step(k,l,t,'이벤트 대조를 마친 MORU-RISK JSON 한 파일로 네 단계를 함께 불러옵니다. 다시 불러오면 이 항목의 기존 기록을 교체합니다.','','risk'))
+      cols:['시험 단계','M0 정상 / M1 응답','요청 위험도 / 실제 조치','로그 대조 근거'],
+      steps:[
+        ['A','일반 WAF','TEST A   일반 WAF 기준 측정','Enhance with AI를 끈 뒤 시그니처의 실제 조치를 기록합니다. A의 위험도가 비어 있어도 원문을 그대로 남깁니다.'],
+        ['B','AI High','TEST B   High만 완화','Enhance with AI를 켜고 High를 선택합니다. Medium의 실제 조치와 응답을 A와 비교합니다.'],
+        ['C','AI High + Medium','TEST C   High와 Medium 완화','High + Medium으로 변경합니다. B와 같은 위험도인지 먼저 확인한 뒤 조치가 바뀌었는지 봅니다.'],
+        ['R','원복','원래 정책으로 복구','XC에서 기존 AI 옵션과 위험도 기준을 복구하고 설정 화면과 정상 JSON을 모두 확인합니다.']
+      ].map(([k,l,title,text])=>step(k,l,title,text,'','risk'))
     }
   ];
 
@@ -150,6 +156,7 @@
     return c.key==='api'||(c.key==='tag'||c.key==='route')&&t.key==='B'||t.kind==='cli';
   }
   function verdict(c,s) {
+    if(c.key==='ai')return XCRiskPanel.verdict(s);
     const {P,A,B,C,R}=s.rows;
     const entries=Object.values(s.rows);
     if(!entries.length)return ['미검증','아직 기록이 없습니다. 첫 단계부터 진행하세요.',''];
@@ -182,15 +189,8 @@
       if(entries.some(r=>!r.valid))return alert('예상한 파일의 식별값이 다릅니다. 규칙 순서와 최종 전달 경로를 확인하세요.');
       if(!A||!B?.event||!C||!R)return pending('BASE → TARGET → BASE 복귀, 직접 대조 및 전환 요청 로그가 필요합니다.');
       message='같은 주소에서 대상 파일이 바뀌었고 임시 규칙 제거 후 최초 응답으로 복귀했습니다.';
-    } else {
-      const missing=entries.find(r=>r.note);
-      if(missing)return alert(missing.note+' · 판정에 필요한 관측값을 확보하세요.');
-      if(!A||!B||!C||!R?.baseOK)return pending('일반·High·High + Medium 및 원복의 한 회차를 모두 확인하세요.');
-      if(new Set([A,B,C].map(r=>r.event?.policy)).size!==1)return alert('세 단계의 시험 정책 이름이 다릅니다.');
-      if(!['allow','report'].includes(B.event.action)||C.event.action!=='block')return alert('B와 C에서 예상한 조치 차이가 확인되지 않았습니다.');
-      message='같은 Medium 등급에서 High 정책은 '+B.event.action+', High + Medium 정책은 block을 기록했습니다.';
     }
-    if(['bot','route','ai'].includes(c.key)){
+    if(['bot','route'].includes(c.key)){
       const times=c.steps.map(t=>Date.parse(s.rows[t.key]?.at));
       if(times.some((n,i)=>!Number.isFinite(n)||(i&&n<times[i-1]-1500)))return alert('단계별 시각의 순서가 다릅니다. 한 회차의 실행 순서를 확인하세요.');
     }
@@ -210,7 +210,7 @@
       t.key==='B'?(e?tail(e.reqId):'로그 대기'):t.key==='C'?(r.valid?'실행 확인':'확인 필요'):r.valid?'기준 확보':'원본 확인'];
     if(c.key==='api')return [stage,http+' · '+(r.valid?r.ms+' ms':'본문 확인'),e?'HTTP '+e.status:'로그 대기',tail(e?.reqId)];
     if(c.key==='route')return [stage,t.path,http+' · '+(r.marker||'기타'),t.key==='B'?e?tail(e.reqId):'로그 대기':r.valid?'식별값 일치':'불일치'];
-    return [stage,(r.baseOK?'M0 정상':'M0 확인')+(t.key==='R'?'':' · '+http),e?(e.level||'미제공')+' · '+(e.action||'미제공'):'—',r.note||tail(e?.reqId)];
+    return XCRiskPanel.cells(t.key,stage,r);
   }
   function describe(i) {
     const s=sessions[i],c=cases[i],v=verdict(c,s);
@@ -236,6 +236,7 @@
         if(!k&&r?.at)el(cell,'small',rec.kst(r.at).slice(11)+' KST');
         if(k===2&&r?.event&&t.kind==='cli')el(cell,'small','권고 '+(r.event.recommended||'미제공')+(r.event.mixed?' · 복합 탐지':''));
         if(k===2&&r?.tagOK&&t.key==='B')el(cell,'small',r.before?'기존 JS 앞':'순서 확인');
+        if(c.key==='ai')XCRiskPanel.addDetails(cell,k,r,t.key,el);
         if(k===3&&r?.event?.reqId)cell.title=r.event.reqId;
       });
     });
@@ -262,7 +263,8 @@
       el(b,'small',pad(i));const text=el(b,'div');el(text,'b',item.nav);el(text,'span',item.sub);
       el(b,'i');
     });
-    $('kicker').textContent='F5 XC     /     '+pad(active)+' OF 05';
+    $('workspace').classList.toggle('ai-panel',c.key==='ai');
+    $('kicker').textContent=c.key==='ai'?'F5 XC    /    검증 03     ·     검증실 메뉴 05':'F5 XC     /     '+pad(active)+' OF 05';
     $('topic').textContent=c.name;$('goal').textContent=c.goal;
     $('stepNo').textContent=(s.ix+1)+' / '+c.steps.length;
     const steps=el($('plan'),'ol');
@@ -276,8 +278,21 @@
       const b=btn($('stages'),null,()=>go(i),complete?'recorded':'',working);
       b.setAttribute('aria-current',i===s.ix?'step':'false');
       el(b,'small',it.key);el(b,'span',it.label);
+      if(c.key==='ai')el(b,'em',XCRiskPanel.result(r,it.key));
     });
     el($('detail'),'h3',t.title);el($('detail'),'p',t.body);
+    $('riskDelta').hidden=c.key!=='ai';
+    if(c.key==='ai'){
+      const node=$('riskDelta');node.replaceChildren();
+      for(const [left,right] of [['A','B'],['B','C']]){
+        const a=s.rows[left],z=s.rows[right],out=el(node,'div');
+        el(out,'strong',left+' → '+right);
+        const ok=a?.event&&z?.event&&!a.note&&!z.note&&a.event.policy===z.event.policy&&a.event.reqId!==z.event.reqId&&Date.parse(a.at)<=Date.parse(z.controlAt);
+        el(out,'span',ok?a.event.action+' → '+z.event.action+(a.event.action===z.event.action?' · 동일':' · 변경'):
+          a?.event&&z?.event?'비교 조건 확인':left==='A'?'일반과 High의 조치 비교':'같은 Medium에서 차단 여부 비교');
+        if(ok)out.dataset.changed=String(a.event.action!==z.event.action);
+      }
+    }
     c.checks.forEach((item,i)=>{
       const label=el($('review'),'label');
       const ch=el(label,'input');ch.type='checkbox';ch.checked=s.confirm[i];ch.disabled=working||!allowed;
@@ -429,16 +444,8 @@
     const d=$('desk'),r=s.rows[t.key],actions=el(d,'div',null,'control');
     const hint=(text)=>el(d,'p',text,'hint');
     if(t.kind==='risk') {
-      const link=el(actions,'a','기존 Medium 비교 열기 ↗','text');
-      link.href='waf/risk/';link.target='_blank';link.rel='noopener';
-      importer(actions,'MORU-RISK 불러오기',4000000,'.json,application/json',raw=>{
-        const rows=rec.riskFile(raw,location.hostname);
-        if(Object.keys(s.rows).length&&!confirm('이 항목 전체를 선택한 회차로 교체할까요?'))return '기존 회차를 유지했습니다.';
-        s.rows=rows;s.confirm=[false,false,false];s.shot=null;
-        return '요청과 대조된 '+Object.keys(rows).length+'개 단계를 읽었습니다. 수동 입력 판정은 사용하지 않았습니다.';
-      },false);
-      hint('기존 검증실에서 저장한 한 회차의 결과를 사용합니다. 연결된 이벤트가 없으면 미확인으로 남습니다.');
-      if(r?.event)hint('시험 정책 '+r.event.policy+' · 시그니처 200100019 '+(r.event.signature?'활성 확인':'미확인')+' · '+r.event.reqId);
+      actions.remove();
+      XCRiskPanel.draw({s,t,el,btn,d,allowed,render,process,importer,random,feedback,audit:r=>auditHistory(c,t,r)});
       return;
     }
     if(t.kind==='cli'){
@@ -536,6 +543,7 @@
   $('next').onclick=()=>choose((active+1)%cases.length);
   $('reset').onclick=()=>{
     if(!confirm('이 항목의 결과·첨부만 지웁니다. XC 원복은 직접 해야 합니다. 계속할까요?'))return;
+    if(spec().key==='ai')XCRiskPanel.clear();
     sessions[active]=fresh();render();
   };
   $('detach').onclick=()=>{current().shot=null;updateReport()};
@@ -577,10 +585,15 @@
   $('evidence').onclick=()=>{
     const {shot,...report}=describe(active);
     const data={format:'moru-xc-field/1',...report,hasImage:!!shot};
+    if(report.key==='ai')data.measurements=current().dataset;
     download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'MORU-XC-'+report.n+'-'+report.key+'-'+Date.now()+'.json');
     toast('선택한 항목의 관측값과 대조 필드를 저장합니다. 원문과 첨부는 포함하지 않습니다.');
   };
   window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+  window.addEventListener('hashchange',()=>{
+    const i=cases.findIndex(c=>c.key===location.hash.slice(1));
+    if(i>=0&&!working)choose(i,false);
+  });
   async function init(){
     try{
       if(window.top===window.self&&location.protocol==='https:'&&root.origin===location.origin&&root.pathname==='/'&&
@@ -593,6 +606,7 @@
     $('mode').parentElement.classList.toggle('live',allowed);
     $('hostname').textContent=location.hostname;
     $('preview').hidden=allowed;
+    if(allowed)XCRiskPanel.load(sessions[4]);
     choose(Math.max(0,cases.findIndex(c=>c.key===location.hash.slice(1))),false);
   }
   init();

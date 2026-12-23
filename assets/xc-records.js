@@ -185,5 +185,5 @@ const XCRecords=(()=>{
     if(!Object.keys(rows).length)stop('기록된 단계가 없습니다.');
     return rows;
   }
-  return Object.freeze({rid,status,stop,utc,kst,parse,support,curlCommand,terminal,correlate,inspectBot,scriptProof,riskFile});
+  return Object.freeze({rid,status,stop,utc,kst,parse,support,match,decode,curlCommand,terminal,correlate,inspectBot,scriptProof,riskFile});
 })();
