@@ -5,8 +5,8 @@
 <meta name="description" content="모루 숨 01 정적 데모 상점과 XC 검증실. 제품 화면과 정적 JSON 조회를 체험합니다.">
 <title>쇼룸 예약 | 모루 데모</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/base.css">
-<link rel="stylesheet" href="../assets/store.css">
+<link rel="stylesheet" href="../assets/moru24.css">
+<link rel="stylesheet" href="../assets/shop24.css">
 </head>
 <body data-root="../" data-entry="booking" class="shop">
 <svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -43,15 +43,13 @@
       <circle cy="100" r="3.9" fill="var(--p-led)"/>
     </symbol>
   </defs></svg><a href="#test" class="skip">본문으로 건너뛰기</a>
-  <header><a class="brand" href="../">모루</a><nav aria-label="제품 메뉴"><a href="../#top">숨 01</a><a href="../#space">공간</a><a href="../#button">버튼</a><a href="../#spec">사양</a><a href="../#buy">구성</a></nav><div class="aux"><a class="lab-link" href="../lab/">XC 검증실 <span aria-hidden="true">↗</span></a></div>
-  <button class="hamb" id="toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button></header>
-  <dialog id="drawer" aria-label="전체 메뉴"><form method="dialog"><button id="close">닫기</button></form><nav><a href="../#top">숨 01</a><a href="../#space">공간</a><a href="../#button">버튼</a><a href="../#spec">사양</a><a href="../#buy">구성</a><a class="lab-link" href="../lab/">XC 검증실 <span aria-hidden="true">↗</span></a></nav></dialog><main id="test" class="commerce"><div class="visual"><svg class="mini" viewBox="-280 0 560 694" aria-hidden="true">
+  <header class="bar"><nav><a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 32 26" width="29" height="24"><path fill="currentColor" d="M1 25V10a9 9 0 0 1 15-7 9 9 0 0 1 15 7v15h-7V10a2.25 2.25 0 1 0-4.5 0v15h-7V10A2.25 2.25 0 1 0 8 10v15Z"/></svg>MORU</a><a href="../#buy">제품</a><a href="../#spec">사양</a><a href="../premiere/">쇼룸</a><a class="account" href="../login/">로그인 점검</a><a class="xc" href="../lab/">XC 검증실 ↗</a></nav></header><main id="test" class="commerce"><div class="visual"><svg class="mini" viewBox="-280 0 560 694" aria-hidden="true">
     <ellipse cy="638" rx="274" ry="44" fill="url(#baseShadow)" opacity=".35"/>
     <ellipse cy="633" rx="156" ry="23" fill="url(#baseShadow)"/>
     <use href="#pillar" x="-110" y="0" width="220" height="640"/>
   </svg></div><section>
  <a href="../#buy" class="return">← 제품 보기</a><h1>쇼룸 방문 예약</h1><p>방문할 시간을 선택하세요. 모의 예약이며 좌석은 차감되지 않습니다.</p>
- <label class="pick">마감<select id="sku"><option value="105">숨 01 · 차콜</option><option value="106">숨 01 · 화이트</option></select></label>
+ <label class="pick">색상<select id="sku"><option value="105">숨 01 · 차콜</option><option value="106">숨 01 · 화이트</option></select></label>
  <div class="slot"><span>14:00 · A관</span><button class="btn-line" data-act="reserve" data-id="1" >예약하기</button></div><div class="slot"><span>17:00 · B관</span><button class="btn-line" data-act="reserve" data-id="2" >예약하기</button></div><div class="slot"><span>20:00 · C관</span><button class="btn-line" data-act="reserve" data-id="3" disabled>마감</button></div>
  <p id="receipt" role="status"></p></section></main>
 <noscript>조회와 모의 체험은 JavaScript가 켜져 있어야 동작합니다.</noscript>

@@ -18,7 +18,7 @@
     <a class="brand" href="../" aria-label="모루 홈"><svg aria-hidden="true" viewBox="0 0 32 26" width="29" height="24"><path fill="currentColor" d="M1 25V10a9 9 0 0 1 15-7 9 9 0 0 1 15 7v15h-7V10a2.25 2.25 0 1 0-4.5 0v15h-7V10A2.25 2.25 0 1 0 8 10v15Z"/></svg>MORU</a>
     <span class="brandSub">XC 검증실</span>
     <nav aria-label="바로가기">
-      <a href="../login/">로그인</a><a href="previous.html" target="_blank" rel="noopener">이전 실습</a>
+      <a href="../login/">로그인 점검</a><a href="previous.html" target="_blank" rel="noopener">이전 실습</a>
       <button id="journal" aria-haspopup="dialog">요청 기록 <span id="total">0</span></button>
       <a href="../" class="shop" target="_blank" rel="noopener">쇼핑몰 ↗</a>
     </nav>
@@ -30,7 +30,7 @@
 <p>처음이라면 상품 API부터 조회하세요. XC 설정을 바꾸지 않고 요청 한 건을 로그에서 찾는 과정입니다.</p></div><a href="#api">API 요청 추적 시작 →</a></div>
 <section><h2>시험 선택</h2>
 <div class="filters"><button aria-pressed="true" data-filter="all">전체</button><button aria-pressed="false" data-filter="easy">설정 변경 없음</button><button aria-pressed="false" data-filter="policy">정책 변경 필요</button></div>
-<div id="topics"></div></section>
+<div id="topics"><a href="ato/" data-type="easy"><b>로그인 경로 점검</b><span>/login과 /login/의 첫 응답과 브라우저 확인 화면을 비교합니다.</span><small>설정 변경 없음</small><strong>시작 →</strong></a></div></section>
 <details open><summary>XC에서 같은 요청을 찾는 방법</summary><ol><li>검증실에서 한 번 요청하고 시간과 xc_id를 기록합니다.</li><li>XC 콘솔에서 lab-xc-poc → Security Monitoring → Requests를 열고 요청 시각과 경로를 찾습니다.</li><li>JSON의 req_params에서 xc_id를 대조합니다. WAF 차단은 Security Analytics → Events에서도 확인하세요.</li><li>로그가 없으면 미확인으로 남깁니다. 결과를 저장하고 변경한 규칙이 있으면 원래 순서로 되돌립니다.</li></ol></details>
 <a href="mud/" class="extra">추가 실습 · MUD 자동 차단 검증 (별도 서비스 정책 필요) ↗</a></main>
 <div class="frame layout" hidden>

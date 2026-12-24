@@ -1,40 +1,13 @@
-<!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
-<meta name="description" content="모루 숨 01 정적 데모 상점과 XC 검증실. 제품 화면과 정적 JSON 조회를 체험합니다.">
-<title>ATO · 계정 보호 | 모루 데모</title>
-<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/base.css">
-<link rel="stylesheet" href="../../assets/lab.css">
-</head>
-<body data-root="../../" data-entry="ato" class="lab">
-<a class="skip" href="#test">본문으로 건너뛰기</a>
- <header class="lab-head"><div class="frame">
- <a href="../../lab/" class="lab-logo"><span class="brand">모루</span><strong>XC 검증실</strong></a>
- <nav aria-label="검증실 메뉴"><a href="../../lab/" ><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zm11 0h7v7h-7zm0 11h7v7h-7zM3 14h7v7H3z"/></svg>검증 목록</a><a href="../../requests/" ><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7m-2-7 4-.5m-4 .5L2 7m10 0v5l3 2"/></svg>요청 기록 <span id="total">0</span></a></nav>
- <a class="go-shop" href="../../"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg>쇼핑몰</a></div></header><main id="test" class="frame work"><div class="crumb"><a href="../../lab/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg>검증 목록</a><div class="env"><span id="target">정적 데모</span><b id="origin"></b></div></div>
- <div class="bench">
- <aside><nav aria-label="검증 항목"><a href="../../lab/waf/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.8 5v6c0 5.5 4.1 9 8.2 11 4.1-2 8.2-5.5 8.2-11V5L12 2Zm-3.7 9.5 2.4 2.5 5-5.2"/></svg>WAF · AI WAF</a><a href="../../lab/ato/" aria-current="page"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-11 10c.5-5 7.5-6.7 11-4m1-3h8v7h-8zm2 0v-2a2 2 0 1 1 4 0v2"/></svg>ATO · 계정 보호</a><a href="../../lab/bot/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2ZM12 7V3m-2 0h4M8 12v2m8-2v2m-6 3h4M1 12v3m22-3v3"/></svg>Advanced Bot Protection</a><a href="../../lab/l7/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4.5 18 3-9H22"/></svg>L7 DDoS</a><a href="../../discovery/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7.5 7.5 0 1 1 15 0 7.5 7.5 0 1 1-15 0M16 16l6 6M7 11l2-2-2-2m5.5 5H15"/></svg>API Discovery</a><a href="../../lab/schema/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5v18h3M16 3h3v18h-3M8 12l2.4 2.5L16 9"/></svg>Schema Validation</a><a href="../../lab/shadow/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 11.8a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM12 6.8a6 6 0 1 1 0 10M10 10l2-2m-2 6 4-4m-2 6 2-2"/></svg>Shadow API</a></nav></aside>
- <section class="panel" id="ato" data-panel>
- <div class="title-line"><h1>ATO · 계정 보호</h1></div>
- <p class="setup">로그인 화면을 열고 이 탭에서 상태 변화를 확인합니다. 비밀번호 입력과 서버 인증은 없습니다.</p>
- <div class="criteria"><span><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7m-2-7 4-.5m-4 .5L2 7m10 0v5l3 2"/></svg>XC 연동 시 확인할 화면 · Security Analytics</span><p>로그인 페이지 조회와 서버 인증 요청은 따로 확인합니다. 정적 페이지 조회만으로는 계정 탈취 방어나 POST 접근 제어를 판정할 수 없습니다.</p></div>
- 
- <div class="step-title"><h2>실행 순서</h2><span>버튼을 눌러 한 단계씩 진행하세요.</span></div>
- <ol class="steps"><li><span class="seq">1</span><div class="step-copy"><h3>로그인 화면 열기</h3><code>GET login/</code><p>화면을 확인하고 계정 보호 검증으로 돌아오세요.</p></div>
- <div class="step-ui"><div class="choices"><a class="action" href="../../login/">화면 열기 ↗</a></div><output aria-live="polite"></output></div></li><li><span class="seq">2</span><div class="step-copy"><h3>로그인 전 상태</h3><code>브라우저 예제</code><p>이미 로그인한 경우에는 마지막 단계에서 로그아웃하세요.</p></div>
- <div class="step-ui"><div class="choices"><button data-act="profile">상태 확인</button></div><output aria-live="polite"></output></div></li><li><span class="seq">3</span><div class="step-copy"><h3>모의 로그인</h3><code>브라우저 예제</code><p>이 탭에 연습용 로그인 상태를 저장합니다.</p></div>
- <div class="step-ui"><div class="choices"><button data-act="login">모의 로그인</button></div><output aria-live="polite"></output></div></li><li><span class="seq">4</span><div class="step-copy"><h3>로그인 후 상태</h3><code>브라우저 예제</code><p>데모 사용자 이름을 확인합니다.</p></div>
- <div class="step-ui"><div class="choices"><button data-act="profile">상태 확인</button></div><output aria-live="polite"></output></div></li><li><span class="seq">5</span><div class="step-copy"><h3>로그아웃</h3><code>브라우저 예제</code><p>이 탭의 데모 사용자와 모의 주문을 지웁니다.</p></div>
- <div class="step-ui"><div class="choices"><button data-act="logout">로그아웃</button></div><output aria-live="polite"></output></div></li></ol>
- 
- 
- <div id="result"><div class="result-top"><h2>최근 결과</h2><a href="../../requests/">요청 기록 보기 →</a></div>
- <p role="status">단계를 실행하면 여기에 결과가 표시됩니다.</p><details hidden><summary>결과 자세히 보기</summary><pre></pre></details></div>
- <p class="note">화면 안의 모의 로그인은 HTTP 세션이나 인증 쿠키를 생성하지 않습니다.</p>
- </section></div></main>
-<noscript>조회와 모의 체험은 JavaScript가 켜져 있어야 동작합니다.</noscript>
-<script src="../../assets/site.js"></script>
-<script src="../../assets/interaction.js"></script>
-</body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>로그인 페이지 접근 비교 | 모루</title><link rel="stylesheet" href="../../assets/moru24.css"><link rel="stylesheet" href="../../assets/shop24.css"></head><body data-root="../../"><header class="bar"><nav><a class="brand" href="../../"><svg aria-hidden="true" viewBox="0 0 32 26" width="29" height="24"><path fill="currentColor" d="M1 25V10a9 9 0 0 1 15-7 9 9 0 0 1 15 7v15h-7V10a2.25 2.25 0 1 0-4.5 0v15h-7V10A2.25 2.25 0 1 0 8 10v15Z"/></svg>MORU</a><a href="../../#buy">제품</a><a href="../../#spec">사양</a><a href="../../premiere/">쇼룸</a><a class="account" href="../../login/">로그인 점검</a><a class="xc" href="../../lab/">XC 검증실 ↗</a></nav></header><main class="access">
+<a class="return" href="../../lab/">← XC 검증실</a><h1>로그인 페이지 접근 비교</h1>
+<p>로그인 페이지에 접근할 때 XC가 브라우저 확인 화면을 표시하는지 비교합니다. 현재 계정 발급과 비밀번호 인증은 제공하지 않습니다.</p>
+<section><h2>1. 두 주소를 각각 열어 보세요</h2>
+<p>개발자 도구의 Network에서 Preserve log를 켜고 같은 탭에서 확인하세요. 새 요청마다 식별값이 바뀝니다.</p>
+<div id="actions"><a id="exact" hidden></a><a id="slash" hidden></a></div><p id="preview24"></p>
+<div class="obs"><b>현재 페이지에 도착한 요청</b><dl id="seen"></dl></div>
+</section>
+<section><h2>2. 첫 응답과 최종 화면을 구분하세요</h2>
+<p>Network에서 첫 문서 요청의 상태와 Location을 확인합니다. 3xx는 주소 이동을 뜻합니다. 브라우저 확인 화면이 나왔다면 자동 이동 여부도 기록하세요. 이전 검증 쿠키가 있으면 새 비공개 창에서 다시 확인하세요.</p></section>
+<section><h2>3. XC에서 요청을 대조하세요</h2>
+<p>lab-xc-poc → Security Monitoring → Requests에서 요청 시각을 찾으세요. JSON의 req_params에서 xc_id를 확인하고 original_path와 rsp_code를 비교합니다. 페이지 도착만으로 인증 성공이나 ATO 차단을 판단할 수 없습니다.</p></section>
+<noscript>식별값을 붙여 요청하려면 JavaScript를 켜세요.</noscript></main><script src="../../assets/access24.js"></script></body></html>
