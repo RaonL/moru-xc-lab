@@ -10,24 +10,32 @@
 <title>XC 검증실 · 모루</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/xc-field.css?v=3a1">
-</head>
+<link rel="stylesheet" href="../assets/guide24.css"></head>
 <body data-root="../" data-entry="xc-field">
-<a class="skip" href="#workspace">본문으로 이동</a>
+<a class="skip" href="#guide" id="jump24">본문으로 이동</a>
 <header>
   <div class="frame">
     <a class="brand" href="../" aria-label="모루 홈"><svg aria-hidden="true" viewBox="0 0 32 26" width="29" height="24"><path fill="currentColor" d="M1 25V10a9 9 0 0 1 15-7 9 9 0 0 1 15 7v15h-7V10a2.25 2.25 0 1 0-4.5 0v15h-7V10A2.25 2.25 0 1 0 8 10v15Z"/></svg>MORU</a>
     <span class="brandSub">XC 검증실</span>
     <nav aria-label="바로가기">
-      <a href="previous.html" target="_blank" rel="noopener">기존 실습</a>
+      <a href="../login/">로그인</a><a href="previous.html" target="_blank" rel="noopener">이전 실습</a>
       <button id="journal" aria-haspopup="dialog">요청 기록 <span id="total">0</span></button>
       <a href="../" class="shop" target="_blank" rel="noopener">쇼핑몰 ↗</a>
     </nav>
   </div>
 </header>
 <noscript><p>검증실을 열려면 JavaScript가 필요합니다.</p></noscript>
-<div class="frame layout">
-<aside>
-  <div class="sideTitle"><b>기본 검증 항목</b><span>05</span></div>
+<main id="guide" class="frame" hidden>
+<div class="intro"><div><b>MORU / F5 XC</b><h1>어떤 기능을 확인할까요?</h1>
+<p>처음이라면 상품 API부터 조회하세요. XC 설정을 바꾸지 않고 요청 한 건을 로그에서 찾는 과정입니다.</p></div><a href="#api">API 요청 추적 시작 →</a></div>
+<section><h2>시험 선택</h2>
+<div class="filters"><button aria-pressed="true" data-filter="all">전체</button><button aria-pressed="false" data-filter="easy">설정 변경 없음</button><button aria-pressed="false" data-filter="policy">정책 변경 필요</button></div>
+<div id="topics"></div></section>
+<details open><summary>XC에서 같은 요청을 찾는 방법</summary><ol><li>검증실에서 한 번 요청하고 시간과 xc_id를 기록합니다.</li><li>XC 콘솔에서 lab-xc-poc → Security Monitoring → Requests를 열고 요청 시각과 경로를 찾습니다.</li><li>JSON의 req_params에서 xc_id를 대조합니다. WAF 차단은 Security Analytics → Events에서도 확인하세요.</li><li>로그가 없으면 미확인으로 남깁니다. 결과를 저장하고 변경한 규칙이 있으면 원래 순서로 되돌립니다.</li></ol></details>
+<a href="mud/" class="extra">추가 실습 · MUD 자동 차단 검증 (별도 서비스 정책 필요) ↗</a></main>
+<div class="frame layout" hidden>
+<aside><a class="back24" href="#start">← 전체 시험 목록</a>
+  <div class="sideTitle"><b>상세 검증 항목</b><span>05</span></div>
   <nav id="menu" aria-label="시험 선택"></nav>
   <a class="mud-link" href="mud/" target="_blank" rel="noopener" style="display:block;margin:10px 0;padding:12px 14px;background:#e0f3ee;border-radius:9px;color:#08685d;font-weight:700">MUD 자동 차단 검증 ↗<small style="display:block;font-weight:500">사용자 위험도와 실제 조치</small></a>
   <div class="bundle">
@@ -50,7 +58,7 @@
     <div><div id="kicker"></div><h1 id="topic"></h1></div>
     <div class="actions"><button class="outline" id="evidence">결과 JSON</button><button class="primary download" id="single">이 항목 PPTX</button></div>
   </div>
-  <p class="goal" id="goal"></p>
+  <p class="goal" id="goal"></p><section id="guideBrief"></section>
   <section class="bench">
     <div class="sectionHead">
       <div><h2>단계별 실행</h2><span id="stepNo"></span></div>
@@ -87,6 +95,6 @@
 <script src="../assets/xc-records.js?v=3a1"></script>
 <script src="../assets/xc-slides.js?v=3a1"></script>
 <script src="../assets/xc-risk-panel.js?v=3a1"></script>
-<script src="../assets/xc-field.js?v=3a1"></script>
+<script src="../assets/xc-run24.js"></script>
 </body></html>
 
